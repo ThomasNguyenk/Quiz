@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <div style="display: grid; place-items: center; height: 100vh;"><img src="https://1683a92a.delivery.rocketcdn.me/wp-content/uploads/2023/01/Poudlard-scaled.jpg" alt="Quiz Harry Potter" width="300" height="200">
+    </div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Potter Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #3131c6;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .choices {
+            margin-bottom: 20px;
+        }
+        .choice {
+            margin: 5px 0;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        .answers {
+            margin-top: 20px;
+        }
+        .answer {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <!-- Questions will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Submit Answer</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Restart Quiz</button>
+        <div id="answers-container" class="answers" style="display: none;">
+            <h3>Correct Answers</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What is the name of Harry Potter's father?",
+                options: ["Severus", "James", "Albus", "Tom"],
+                correctAnswer: "James",
+            },
+            {
+                question: "What is the name of Harry's house at Hogwarts?",
+                options: ["Hufflepuff", "Ravenclaw", "Slytherin", "Gryffindor"],
+                correctAnswer: "Gryffindor",
+            },
+            {
+                question: "Who are Harry Potter's two best friends?",
+                options: ["Ron and Hermione", "Ron and Albus Dumbledore", "Draco Malfoy and Dumbledore", "Fred Weasley and Hermione"],
+                correctAnswer: "Ron and Hermione",
+            },
+            {
+                question: "Who is the head of Hufflepuff house?",
+                options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+                correctAnswer: "Pomona Sprout",
+            },
+            {
+                question: "Who is the ghost of Hufflepuff house?",
+                options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+                correctAnswer: "The Fat Friar",
+            },
+            {
+                question: "Who is the head of Slytherin house?",
+                options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+                correctAnswer: "Severus Snape",
+            },
+            {
+                question: "Who is the ghost of Slytherin house?",
+                options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+                correctAnswer: "The Bloody Baron",
+            },
+            {
+                question: "Who is the head of Ravenclaw house?",
+                options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+                correctAnswer: "Filius Flitwick",
+            },
+            {
+                question: "Who is the ghost of Ravenclaw house?",
+                options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+                correctAnswer: "The Grey Lady",
+            },
+            {
+                question: "Who is the head of Gryffindor house?",
+                options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+                correctAnswer: "Minerva McGonagall",
+            },
+            {
+                question: "Who is the ghost of Gryffindor house?",
+                options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+                correctAnswer: "Nearly Headless Nick",
+            },
+            {
+                question: "Which house were Harry Potter, Ron, and Hermione sent to?",
+                options: ["Ravenclaw", "Gryffindor", "Slytherin", "Hufflepuff"],
+                correctAnswer: "Gryffindor",
+            },
+            {
+                question: "What subject does Filius Flitwick teach?",
+                options: ["Potions", "Charms", "Defense Against the Dark Arts", "Transfiguration"],
+                correctAnswer: "Charms",
+            },
+            {
+                question: "What subject does Severus Snape teach?",
+                options: ["Potions", "Charms", "Defense Against the Dark Arts", "Transfiguration"],
+                correctAnswer: "Potions",
+            },
+            {
+                question: "What subject does Minerva McGonagall teach?",
+                options: ["Potions", "Charms", "Defense Against the Dark Arts", "Transfiguration"],
+                correctAnswer: "Transfiguration",
+            },
+            {
+                question: "Which of the following professors is a member of the Dark Forces?",
+                options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+                correctAnswer: "Severus Snape",
+            },
+            {
+                question: "Who is Harry Potter's mother?",
+                options: ["Lily Potter", "Julia Potter", "Marge Potter", "Eva Potter"],
+                correctAnswer: "Lily Potter",
+            },
+
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const userAnswers = [];
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map(
+                            (option, index) => `
+                        <div class="choice">
+                            <label>
+                                <input type="radio" name="choice" value="${option}" />
+                                ${option}
+                            </label>
+                        </div>
+                    `
+                        )
+                        .join("")}
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Please select an answer!");
+                return;
+            }
+
+            const answer = selectedChoice.value;
+            userAnswers.push({
+                question: quizData[currentQuestionIndex].question,
+                correctAnswer: quizData[currentQuestionIndex].correctAnswer,
+                userAnswer: answer,
+            });
+
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Correct answer!";
+            } else {
+                document.getElementById("result").textContent = "Wrong answer...";
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz Finished!</div>
+                    <div>Your final score is: ${score} out of ${quizData.length}</div>
+                `;
+                document.getElementById("result").textContent = ""; // Clear the result
+                document.getElementById("restart-button").style.display = "inline"; // Show restart button
+                displayAnswers(); // Show the answers
+            }
+        }
+
+        function displayAnswers() {
+            const answersList = document.getElementById("answers-list");
+            answersList.innerHTML = "";
+
+            userAnswers.forEach((answer) => {
+                const answerDiv = document.createElement("div");
+                answerDiv.classList.add("answer");
+                answerDiv.innerHTML = `
+                    <strong>Question:</strong> ${answer.question} <br>
+                    <strong>Your answer:</strong> ${answer.userAnswer} <br>
+                    <strong>Correct answer:</strong> ${answer.correctAnswer} <br>
+                    <hr>
+                `;
+                answersList.appendChild(answerDiv);
+            });
+
+            document.getElementById("answers-container").style.display = "block";
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers.length = 0; // Reset the answers array
+            document.getElementById("restart-button").style.display = "none"; // Hide the restart button
+            displayQuestion(); // Restart the quiz
+            document.getElementById("result").textContent = ""; // Clear the result
+            document.getElementById("answers-container").style.display = "none"; // Hide the answers
+        }
+
+        window.onload = displayQuestion;
+    </script>
+</body>
+</html>

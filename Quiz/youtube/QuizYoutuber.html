@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://e1.pxfuel.com/desktop-wallpaper/185/367/desktop-wallpaper-youtube-logo-youtube-channel-logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz YouTubers</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Spétial Youtube !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Youtube !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Youtube !</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/035/158/342/small_2x/loop-background-neon-retro-wave-80s-style-video.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/009/435/573/small_2x/abstract-dark-sci-fi-tunnel-with-green-light-seamless-loop-4k-3d-animation-background-free-video.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ffffff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #ffffff;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+         /* Styles du pop-up */
+         .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+    <script>
+        const quizData = [
+            {
+                question: "1. Quel YouTuber est connu pour ses vidéos humoristiques et ses critiques sociales ?",
+                options: ["Squeezie", "Cyprien", "McFly et Carlito", "Norman"],
+                correctAnswer: "Cyprien",
+            },
+            {
+                question: "2. Qui est le YouTuber français le plus suivi en 2023 ?",
+                options: ["Norman", "Squeezie", "Tibo InShape", "Michou"],
+                correctAnswer: "Squeezie",
+            },
+            {
+                question: "3. Quel duo YouTube est célèbre pour leurs défis et leurs vidéos humoristiques ?",
+                options: ["McFly et Carlito", "Amixem et Joyca", "Pidi et Valouzz", "Léna Situations et Seb"],
+                correctAnswer: "McFly et Carlito",
+            },
+            {
+                question: "4. Quel YouTuber est connu pour ses vidéos de musculation et motivation ?",
+                options: ["Tibo InShape", "Valek", "Big Jim", "Michou"],
+                correctAnswer: "Tibo InShape",
+            },
+            {
+                question: "5. Qui est l’auteur de la série *10 Minutes à Perdre* ?",
+                options: ["Mister V", "Cyprien", "Natoo", "PV Nova"],
+                correctAnswer: "Mister V",
+            },
+            {
+                question: "6. Quel YouTuber a créé une musique intitulée *Tout Va Bien* ?",
+                options: ["Norman", "Squeezie", "Joyca", "McFly et Carlito"],
+                correctAnswer: "Squeezie",
+            },
+            {
+                question: "7. Qui est connue pour ses vidéos lifestyle et mode sur YouTube ?",
+                options: ["Léna Situations", "Natoo", "EnjoyPhoenix", "EmmaCakeCup"],
+                correctAnswer: "Léna Situations",
+            },
+            {
+                question: "8. Quel YouTuber a créé une série de vidéos où il raconte des *Histoires Horribles* ?",
+                options: ["Doc Seven", "Squeezie", "David Lafarge", "Amixem"],
+                correctAnswer: "Squeezie",
+            },
+            {
+                question: "9. Quel YouTuber est célèbre pour ses vidéos éducatives sur la culture générale ?",
+                options: ["Doc Seven", "Nota Bene", "Poisson Fécond", "Hugo Décrypte"],
+                correctAnswer: "Doc Seven",
+            },
+            {
+                question: "10. Quel est le nom de la série humoristique créée par Norman ?",
+                options: ["Norman fait des vidéos", "Norman Stories", "Le Journal de Norman", "Norman Comedy"],
+                correctAnswer: "Norman fait des vidéos",
+            },
+            {
+                question: "11. Qui est connu pour ses vidéos sur les jeux vidéo et les critiques de films ?",
+                options: ["Joueur du Grenier", "Amixem", "Bob Lennon", "Mister MV"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "12. Quel YouTuber est célèbre pour ses vidéos sur la cuisine rapide et décalée ?",
+                options: ["Cyprien", "Sananas", "Andy", "Rémi Gaillard"],
+                correctAnswer: "Sananas",
+            },
+            {
+                question: "13. Qui est connu pour ses vidéos sur l'histoire et les mystères ?",
+                options: ["Nota Bene", "Doc Seven", "Hugo Décrypte", "DirtyBiology"],
+                correctAnswer: "Nota Bene",
+            },
+            {
+                question: "14. Quel YouTuber est célèbre pour ses vidéos sur les animaux et la nature ?",
+                options: ["DirtyBiology", "Poisson Fécond", "Léo Grasset", "Max Bird"],
+                correctAnswer: "Léo Grasset",
+            },
+            {
+                question: "15. Qui est connu pour ses vidéos sur les sciences et les expériences ?",
+                options: ["e-penser", "DirtyBiology", "Max Bird", "Dr Nozman"],
+                correctAnswer: "Dr Nozman",
+            },
+            {
+                question: "16. Quel YouTuber est célèbre pour ses vidéos sur les voyages et les découvertes ?",
+                options: ["Natoo", "Amixem", "Squeezie", "Damon et Jo"],
+                correctAnswer: "Damon et Jo",
+            },
+            {
+                question: "17. Qui est connu pour ses vidéos sur les défis extrêmes et les cascades ?",
+                options: ["Rémi Gaillard", "Cyrilmp4", "Squeezie", "Michou"],
+                correctAnswer: "Cyrilmp4",
+            },
+            {
+                question: "18. Quel YouTuber est célèbre pour ses vidéos sur les astuces et les life hacks ?",
+                options: ["Sananas", "Andy", "Léna Situations", "Michou"],
+                correctAnswer: "Andy",
+            },
+            {
+                question: "19. Qui est connu pour ses vidéos sur les critiques de films et séries ?",
+                options: ["Mister V", "Joueur du Grenier", "Bob Lennon", "Amixem"],
+                correctAnswer: "Bob Lennon",
+            },
+            {
+                question: "20. Quel YouTuber est célèbre pour ses vidéos sur les jeux de société et les soirées jeux ?",
+                options: ["Amixem", "Squeezie", "Michou", "Joyca"],
+                correctAnswer: "Amixem",
+            },
+            {
+                question: "21. Qui est connu pour ses vidéos sur les analyses de l'actualité et la politique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+                correctAnswer: "Hugo Décrypte",
+            },
+            {
+                question: "22. Quel YouTuber est célèbre pour ses vidéos sur les énigmes et les casse-têtes ?",
+                options: ["Max Bird", "Doc Seven", "Léo Grasset", "Poisson Fécond"],
+                correctAnswer: "Max Bird",
+            },
+            {
+                question: "23. Qui est connu pour ses vidéos sur les critiques de jeux vidéo rétro ?",
+                options: ["Joueur du Grenier", "Bob Lennon", "Mister MV", "Amixem"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "24. Quel YouTuber est célèbre pour ses vidéos sur les expériences sociales et les caméras cachées ?",
+                options: ["Rémi Gaillard", "Cyrilmp4", "Squeezie", "Michou"],
+                correctAnswer: "Rémi Gaillard",
+            },
+            {
+                question: "25. Qui est connu pour ses vidéos sur les analyses de l'actualité internationale ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+                correctAnswer: "Hugo Décrypte",
+            },
+            {
+                question: "26. Quel YouTuber est célèbre pour ses vidéos sur les critiques de films d'horreur ?",
+                options: ["Bob Lennon", "Joueur du Grenier", "Mister MV", "Amixem"],
+                correctAnswer: "Bob Lennon",
+            },
+            {
+                question: "27. Qui est connu pour ses vidéos sur les analyses de séries télévisées ?",
+                options: ["Mister V", "Joueur du Grenier", "Bob Lennon", "Amixem"],
+                correctAnswer: "Mister V",
+            },
+            {
+                question: "28. Quel YouTuber est célèbre pour ses vidéos sur les critiques de jeux vidéo indépendants ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Mister MV",
+            },
+            {
+                question: "29. Qui est connu pour ses vidéos sur les analyses de l'actualité culturelle ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+                correctAnswer: "Nota Bene",
+            },
+            {
+                question: "30. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité technologique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Max Bird", "TechSnack"],
+                correctAnswer: "TechSnack",
+            },
+            {
+                question: "31. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo mobiles ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Mister MV",
+            },
+            {
+                question: "32. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité économique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Heu?reka"],
+                correctAnswer: "Heu?reka",
+            },
+            {
+                question: "33. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de sport ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Bob Lennon",
+            },
+            {
+                question: "34. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité scientifique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+                correctAnswer: "DirtyBiology",
+            },
+            {
+                question: "35. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de stratégie ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "36. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité géopolitique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Le Dessous des Cartes"],
+                correctAnswer: "Le Dessous des Cartes",
+            },
+            {
+                question: "37. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de rôle (RPG) ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "38. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité environnementale ?",
+                options: ["DirtyBiology", "Le Réveilleur", "Nota Bene", "Max Bird"],
+                correctAnswer: "Le Réveilleur",
+            },
+            {
+                question: "39. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de combat ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Mister MV",
+            },
+            {
+                question: "40. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité sociale et sociétale ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Osons Causer"],
+                correctAnswer: "Osons Causer",
+            },
+            {
+                question: "41. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de simulation ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "42. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité philosophique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Monsieur Phi", "Max Bird"],
+                correctAnswer: "Monsieur Phi",
+            },
+            {
+                question: "43. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de plateforme ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "44. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité littéraire ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Bulledop"],
+                correctAnswer: "Bulledop",
+            },
+            {
+                question: "45. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de tir à la première personne (FPS) ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Mister MV",
+            },
+            {
+                question: "46. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité cinématographique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Le Fossoyeur de Films"],
+                correctAnswer: "Le Fossoyeur de Films",
+            },
+            {
+                question: "47. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de course ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Bob Lennon",
+            },
+            {
+                question: "48. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité musicale ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "PV Nova"],
+                correctAnswer: "PV Nova",
+            },
+            {
+                question: "49. Qui est célèbre pour ses vidéos sur les critiques de jeux vidéo de survie ?",
+                options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+                correctAnswer: "Joueur du Grenier",
+            },
+            {
+                question: "50. Quel YouTuber est connu pour ses vidéos sur les analyses de l'actualité artistique ?",
+                options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "D'art d'art"],
+                correctAnswer: "D'art d'art",
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

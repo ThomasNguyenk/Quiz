@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfbEZPxVe_4lKbwHt5u06GdxhVB7sASMbD0w&s">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Spider-Man</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Spider-man !</b></h1>
+    <h2 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Spider-man !</b></h2>
+    <h3 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Spider-man !</b></h3>
+    <h4 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Il y a 39 Questions dans ce quiz !</b></h4>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #00b700, #1a009a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://i.pinimg.com/564x/98/8c/1d/988c1d5d965745d95870bf2c899ea7b4.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://img.freepik.com/photos-premium/image-gratuite-rendu-3d_1023251-141111.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+            
+        
+        .question {
+             margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #110162, #04ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+           
+        
+        .choices {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .choice {
+            margin: 5px 0;
+            font-size: 2em;
+            text-align: center;
+            background: linear-gradient(to right, #40ff00, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center; /* Centrer le texte horizontalement */
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Centrer verticalement et horizontalement */
+            align-items: center; /* Centrer verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            min-height: 50px; /* Hauteur minimale pour mieux voir le centrage */
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(255, 0, 0);
+            z-index: 1; 
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+    <script>
+       const quizData = [
+    {
+        question: "1. Quel est le vrai nom de Spider-Man ?",
+        options: ["Peter Parker", "Miles Morales", "Ben Reilly", "Eddie Brock"],
+        correctAnswer: "Peter Parker",
+    },
+    {
+        question: "2. Qui est l'amour de jeunesse de Peter Parker ?",
+        options: ["Mary Jane Watson", "Gwen Stacy", "Felicia Hardy", "Liz Allen"],
+        correctAnswer: "Gwen Stacy",
+    },
+    {
+        question: "3. Comment Spider-Man a-t-il acquis ses pouvoirs ?",
+        options: ["Mordu par une araignée radioactive", "Exposé à des radiations", "Expérience scientifique", "Accident de laboratoire"],
+        correctAnswer: "Mordu par une araignée radioactive",
+    },
+    {
+        question: "4. Qui est l'ennemi juré de Spider-Man connu sous le nom de Bouffon Vert ?",
+        options: ["Norman Osborn", "Harry Osborn", "Otto Octavius", "Eddie Brock"],
+        correctAnswer: "Norman Osborn",
+    },
+    {
+        question: "5. Quel super-héros partage une rivalité célèbre avec Spider-Man ?",
+        options: ["Iron Man", "Deadpool", "Venom", "Wolverine"],
+        correctAnswer: "Deadpool",
+    },
+    {
+        question: "6. Quel est le slogan célèbre associé à Spider-Man ?",
+        options: ["Avec un grand pouvoir vient une grande responsabilité", "La justice est aveugle", "Un héros en chaque homme", "Force et courage"],
+        correctAnswer: "Avec un grand pouvoir vient une grande responsabilité",
+    },
+    {
+        question: "7. Qui est Venom ?",
+        options: ["Un symbiote extraterrestre", "Un clone de Spider-Man", "Un scientifique corrompu", "Un ancien agent du SHIELD"],
+        correctAnswer: "Un symbiote extraterrestre",
+    },
+    {
+        question: "8. Quel acteur incarne Spider-Man dans le film de 2002 ?",
+        options: ["Andrew Garfield", "Tom Holland", "Tobey Maguire", "Chris Evans"],
+        correctAnswer: "Tobey Maguire",
+    },
+    {
+        question: "9. Qui est le créateur de Spider-Man ?",
+        options: ["Stan Lee", "Jack Kirby", "Steve Ditko", "Stan Lee et Steve Ditko"],
+        correctAnswer: "Stan Lee et Steve Ditko",
+    },
+    {
+        question: "10. Quel personnage est aussi connu sous le nom de Spider-Gwen ?",
+        options: ["Gwen Stacy", "Mary Jane", "Jessica Drew", "Felicia Hardy"],
+        correctAnswer: "Gwen Stacy",
+    },
+    {
+        question: "11. Quel est le nom de la tante qui élève Peter Parker ?",
+        options: ["May Parker", "Anna Watson", "Mary Parker", "Helen Stacy"],
+        correctAnswer: "May Parker",
+    },
+    {
+        question: "12. Quel est le nom du journal où Peter Parker travaille comme photographe ?",
+        options: ["Daily Bugle", "Daily Planet", "New York Times", "The Globe"],
+        correctAnswer: "Daily Bugle",
+    },
+    {
+        question: "13. Qui est le rédacteur en chef du Daily Bugle ?",
+        options: ["J. Jonah Jameson", "Robbie Robertson", "Ben Urich", "Eddie Brock"],
+        correctAnswer: "J. Jonah Jameson",
+    },
+    {
+        question: "14. Quel est le nom du symbiote qui devient Venom ?",
+        options: ["Carnage", "Riot", "Scream", "Symbiote Noir"],
+        correctAnswer: "Symbiote Noir",
+    },
+    {
+        question: "15. Qui est le premier super-vilain affronté par Spider-Man dans les comics ?",
+        options: ["Le Bouffon Vert", "Le Chacal", "Le Vautour", "Le Caméléon"],
+        correctAnswer: "Le Caméléon",
+    },
+    {
+        question: "16. Quel est le nom du clone de Peter Parker ?",
+        options: ["Ben Reilly", "Kaine Parker", "Miles Morales", "Eddie Brock"],
+        correctAnswer: "Ben Reilly",
+    },
+    {
+        question: "17. Quel est le nom de l'alter ego du Bouffon Vert ?",
+        options: ["Norman Osborn", "Harry Osborn", "Otto Octavius", "Eddie Brock"],
+        correctAnswer: "Norman Osborn",
+    },
+    {
+        question: "18. Quel est le nom du super-vilain connu pour ses tentacules mécaniques ?",
+        options: ["Le Docteur Octopus", "Le Bouffon Vert", "Le Vautour", "Le Scorpion"],
+        correctAnswer: "Le Docteur Octopus",
+    },
+    {
+        question: "19. Quel est le nom du super-vilain qui utilise un exosquelette en forme de scorpion ?",
+        options: ["Le Scorpion", "Le Rhino", "Le Vautour", "Le Chacal"],
+        correctAnswer: "Le Scorpion",
+    },
+    {
+        question: "20. Qui est le créateur du symbiote Venom dans les comics ?",
+        options: ["Eddie Brock", "Cletus Kasady", "Norman Osborn", "Un scientifique inconnu"],
+        correctAnswer: "Un scientifique inconnu",
+    },
+    {
+        question: "21. Quel est le nom du fils de Peter Parker et Mary Jane Watson dans certains comics ?",
+        options: ["Ben Parker", "May Parker", "Richard Parker", "Norman Osborn"],
+        correctAnswer: "May Parker",
+    },
+    {
+        question: "22. Quel est le nom du super-vilain qui utilise un exosquelette en forme de rhinocéros ?",
+        options: ["Le Rhino", "Le Scorpion", "Le Vautour", "Le Chacal"],
+        correctAnswer: "Le Rhino",
+    },
+    {
+        question: "23. Qui est le super-vilain connu pour son obsession envers les araignées ?",
+        options: ["Le Chacal", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Chacal",
+    },
+    {
+        question: "24. Quel est le nom du super-vilain qui utilise un exosquelette en forme de vautour ?",
+        options: ["Le Vautour", "Le Rhino", "Le Scorpion", "Le Chacal"],
+        correctAnswer: "Le Vautour",
+    },
+    {
+        question: "25. Qui est le super-vilain connu pour son obsession envers les serpents ?",
+        options: ["Le Serpent", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Serpent",
+    },
+    {
+        question: "26. Quel est le nom du super-vilain qui utilise un exosquelette en forme de scorpion ?",
+        options: ["Le Scorpion", "Le Rhino", "Le Vautour", "Le Chacal"],
+        correctAnswer: "Le Scorpion",
+    },
+    {
+        question: "27. Qui est le super-vilain connu pour son obsession envers les araignées ?",
+        options: ["Le Chacal", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Chacal",
+    },
+    {
+        question: "28. Quel est le nom du super-vilain qui utilise un exosquelette en forme de vautour ?",
+        options: ["Le Vautour", "Le Rhino", "Le Scorpion", "Le Chacal"],
+        correctAnswer: "Le Vautour",
+    },
+    {
+        question: "29. Qui est le super-vilain connu pour son obsession envers les serpents ?",
+        options: ["Le Serpent", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Serpent",
+    },
+    {
+        question: "30. Quel est le nom du symbiote qui devient Carnage ?",
+        options: ["Cletus Kasady", "Eddie Brock", "Norman Osborn", "Harry Osborn"],
+        correctAnswer: "Cletus Kasady",
+    },
+    {
+        question: "31. Qui est le créateur du costume noir de Spider-Man dans les comics ?",
+        options: ["Un symbiote extraterrestre", "Tony Stark", "Peter Parker lui-même", "Norman Osborn"],
+        correctAnswer: "Un symbiote extraterrestre",
+    },
+    {
+        question: "32. Quel est le nom de la version alternative de Peter Parker dans l'univers Ultimate Marvel ?",
+        options: ["Miles Morales", "Ben Reilly", "Kaine Parker", "Peter Parker"],
+        correctAnswer: "Peter Parker",
+    },
+    {
+        question: "33. Qui est le super-vilain connu pour son obsession envers les chauves-souris ?",
+        options: ["Le Bouffon Vert", "Le Vautour", "Le Chacal", "Man-Bat"],
+        correctAnswer: "Man-Bat",
+    },
+    {
+        question: "34. Quel est le nom du super-vilain qui utilise un exosquelette en forme de rhinocéros ?",
+        options: ["Le Rhino", "Le Scorpion", "Le Vautour", "Le Chacal"],
+        correctAnswer: "Le Rhino",
+    },
+    {
+        question: "35. Qui est le super-vilain connu pour son obsession envers les araignées ?",
+        options: ["Le Chacal", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Chacal",
+    },
+    {
+        question: "36. Quel est le nom du super-vilain qui utilise un exosquelette en forme de vautour ?",
+        options: ["Le Vautour", "Le Rhino", "Le Scorpion", "Le Chacal"],
+        correctAnswer: "Le Vautour",
+    },
+    {
+        question: "37. Qui est le super-vilain connu pour son obsession envers les serpents ?",
+        options: ["Le Serpent", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Serpent",
+    },
+    {
+        question: "38. Quel est le nom du super-vilain qui utilise un exosquelette en forme de scorpion ?",
+        options: ["Le Scorpion", "Le Rhino", "Le Vautour", "Le Chacal"],
+        correctAnswer: "Le Scorpion",
+    },
+    {
+        question: "39. Qui est le super-vilain connu pour son obsession envers les araignées ?",
+        options: ["Le Chacal", "Le Bouffon Vert", "Le Docteur Octopus", "Le Vautour"],
+        correctAnswer: "Le Chacal",
+    }
+];
+            
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

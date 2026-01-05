@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Welcome to the Black Panther Quiz!</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Test your knowledge of the Black Panther universe!</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>You are on a Black Panther-themed quiz!</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>There are 29 questions in this quiz!</b></h4>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://st3.depositphotos.com/1007600/17449/i/450/depositphotos_174490352-stock-photo-light-abstract-gradient-motion-blurred.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container { 
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://plus.unsplash.com/premium_photo-1669530958591-15cbad83785b?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bmV0ZmxpeCUyMDNkfGVufDB8fDB8fHww');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .choices {
+            margin-bottom: 20px;
+            color: #000000;
+        }
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #000000;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+    <h1><b>Welcome to the Quiz :)</b></h1>
+    <h2><b>Glad you chose my quiz!</b></h2>
+    <h3><b>You are on a Netflix Movies and Series-themed quiz!</b></h3>
+    <h4><b>There are 29 questions in this quiz!</b></h4>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Movies and Series Quiz</title>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Submit Answer</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+    <script>
+        const quizData = [
+            {
+                question: "1. Which Netflix series follows the adventures of a group of kids in the 80s?",
+                options: ["Stranger Things", "The Witcher", "Dark", "Money Heist"],
+                correctAnswer: "Stranger Things",
+            },
+            {
+                question: "2. Which Netflix movie won the Oscar for Best Picture in 2021?",
+                options: ["The Irishman", "Mank", "Roma", "Nomadland"],
+                correctAnswer: "Nomadland",
+            },
+            {
+                question: "3. Which Netflix series is based on the books by Andrzej Sapkowski?",
+                options: ["The Witcher", "Shadow and Bone", "The Umbrella Academy", "Altered Carbon"],
+                correctAnswer: "The Witcher",
+            },
+            {
+                question: "4. Which Netflix movie stars Ryan Reynolds as a detective?",
+                options: ["6 Underground", "Red Notice", "The Adam Project", "Deadpool"],
+                correctAnswer: "Red Notice",
+            },
+            {
+                question: "5. Which Netflix series follows a group of thieves who rob the Spanish Mint?",
+                options: ["Money Heist", "Lupin", "Narcos", "Ozark"],
+                correctAnswer: "Money Heist",
+            },
+            {
+                question: "6. Which Netflix movie is an adaptation of Jane Austen's novel 'Emma'?",
+                options: ["Enola Holmes", "The Kissing Booth", "To All the Boys I've Loved Before", "Emma"],
+                correctAnswer: "Emma",
+            },
+            {
+                question: "7. Which Netflix series follows the adventures of a young witch named Sabrina?",
+                options: ["Chilling Adventures of Sabrina", "The Witcher", "Shadow and Bone", "Locke & Key"],
+                correctAnswer: "Chilling Adventures of Sabrina",
+            },
+            {
+                question: "8. Which Netflix movie stars Sandra Bullock in a post-apocalyptic role?",
+                options: ["Bird Box", "The Unforgivable", "Gravity", "Ocean's 8"],
+                correctAnswer: "Bird Box",
+            },
+            {
+                question: "9. Which Netflix series is an adaptation of Gerard Way's comics?",
+                options: ["The Umbrella Academy", "Locke & Key", "The Boys", "Doom Patrol"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "10. Which Netflix movie stars Leonardo DiCaprio and Jennifer Lawrence?",
+                options: ["Don't Look Up", "The Irishman", "The Revenant", "Inception"],
+                correctAnswer: "Don't Look Up",
+            },
+            {
+                question: "11. Which Netflix series follows the adventures of a blind man with extraordinary abilities?",
+                options: ["Daredevil", "The Punisher", "Jessica Jones", "Luke Cage"],
+                correctAnswer: "Daredevil",
+            },
+            {
+                question: "12. Which Netflix movie is a romantic comedy starring Noah Centineo and Lana Condor?",
+                options: ["To All the Boys I've Loved Before", "The Kissing Booth", "Tall Girl", "The Perfect Date"],
+                correctAnswer: "To All the Boys I've Loved Before",
+            },
+            {
+                question: "13. Which Netflix series is based on Marvel's superhero stories?",
+                options: ["Daredevil", "The Umbrella Academy", "The Boys", "The Flash"],
+                correctAnswer: "Daredevil",
+            },
+            {
+                question: "14. Which Netflix movie stars Chris Hemsworth in an action role?",
+                options: ["Extraction", "Thor: Ragnarok", "Red Notice", "The Adam Project"],
+                correctAnswer: "Extraction",
+            },
+            {
+                question: "15. Which Netflix series follows the adventures of a family in the world of crime?",
+                options: ["Ozark", "Breaking Bad", "Narcos", "Better Call Saul"],
+                correctAnswer: "Ozark",
+            },
+            {
+                question: "16. Which Netflix movie is a comedy starring Adam Sandler and Jennifer Aniston?",
+                options: ["Murder Mystery", "Grown Ups", "Just Go with It", "Blended"],
+                correctAnswer: "Murder Mystery",
+            },
+            {
+                question: "17. Which Netflix series is an adaptation of Leigh Bardugo's books?",
+                options: ["Shadow and Bone", "The Witcher", "Locke & Key", "The Umbrella Academy"],
+                correctAnswer: "Shadow and Bone",
+            },
+            {
+                question: "18. Which Netflix movie stars Gal Gadot as a spy?",
+                options: ["Red Notice", "Wonder Woman", "Fast & Furious", "Heart of Stone"],
+                correctAnswer: "Red Notice",
+            },
+            {
+                question: "19. Which Netflix series follows the adventures of a dysfunctional group of superheroes?",
+                options: ["The Umbrella Academy", "The Boys", "Doom Patrol", "Titans"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "20. Which Netflix movie is a comedy starring Rebel Wilson?",
+                options: ["Isn't It Romantic", "Pitch Perfect", "The Hustle", "Senior Year"],
+                correctAnswer: "Senior Year",
+            },
+            {
+                question: "21. Which Netflix series is an adaptation of Lemony Snicket's books?",
+                options: ["A Series of Unfortunate Events", "Locke & Key", "The Umbrella Academy", "Shadow and Bone"],
+                correctAnswer: "A Series of Unfortunate Events",
+            },
+            {
+                question: "22. Which Netflix movie stars Millie Bobby Brown in a fantasy role?",
+                options: ["Enola Holmes", "Stranger Things", "Godzilla vs. Kong", "The Adam Project"],
+                correctAnswer: "Enola Holmes",
+            },
+            {
+                question: "23. Which Netflix series follows the adventures of a group of survivors in a post-apocalyptic world?",
+                options: ["The Walking Dead", "Black Summer", "Z Nation", "The 100"],
+                correctAnswer: "Black Summer",
+            },
+            {
+                question: "24. Which Netflix movie is a comedy starring Kevin Hart and Dwayne Johnson?",
+                options: ["Jumanji: Welcome to the Jungle", "Central Intelligence", "Red Notice", "Hobbs & Shaw"],
+                correctAnswer: "Red Notice",
+            },
+            {
+                question: "25. Which Netflix series is an adaptation of C.S. Lewis's books?",
+                options: ["The Chronicles of Narnia", "His Dark Materials", "Shadow and Bone", "The Witcher"],
+                correctAnswer: "The Chronicles of Narnia",
+            },
+            {
+                question: "26. Which Netflix movie stars Ryan Gosling as a pilot?",
+                options: ["Drive", "Blade Runner 2049", "The Gray Man", "First Man"],
+                correctAnswer: "The Gray Man",
+            },
+            {
+                question: "27. Which Netflix series follows the adventures of a group of young superheroes?",
+                options: ["The Umbrella Academy", "The Boys", "Titans", "Doom Patrol"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "28. Which Netflix movie is a comedy starring Will Smith and Martin Lawrence?",
+                options: ["Bad Boys for Life", "Bright", "Hancock", "Men in Black"],
+                correctAnswer: "Bad Boys for Life",
+            },
+            {
+                question: "29. Which Netflix series is an adaptation of Philip Pullman's books?",
+                options: ["His Dark Materials", "Shadow and Bone", "The Witcher", "Locke & Key"],
+                correctAnswer: "His Dark Materials",
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map((option) => `
+                            <div class="choice">
+                                <label>
+                                    <input type="radio" name="choice" value="${option}" />
+                                    ${option}
+                                </label>
+                            </div>
+                        `).join('')}
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Please select an answer!");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Correct answer!";
+                document.getElementById("result").style.color = "green"; // Green color for correct answer
+            } else {
+                document.getElementById("result").textContent = "Wrong answer...";
+                document.getElementById("result").style.color = "red"; // Red color for wrong answer
+            }
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz completed!</div>
+                    <div>Your score: ${score} out of ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

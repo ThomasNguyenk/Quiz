@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Black Panther !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Black Panther !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Black Panther !</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz YouTubers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/035/158/342/small_2x/loop-background-neon-retro-wave-80s-style-video.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://png.pngtree.com/thumb_back/fw800/background/20240513/pngtree-beautiful-youtube-banner-design-with-red-and-green-sign-image_15742021.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #ffffff;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+    <script>
+    const quizData = [
+    {
+        question: "1. Which YouTuber is known for his humorous videos and social critiques?",
+        options: ["Squeezie", "Cyprien", "McFly et Carlito", "Norman"],
+        correctAnswer: "Cyprien",
+    },
+    {
+        question: "2. Who is the most followed French YouTuber in 2023?",
+        options: ["Norman", "Squeezie", "Tibo InShape", "Michou"],
+        correctAnswer: "Squeezie",
+    },
+    {
+        question: "3. Which YouTube duo is famous for their challenges and humorous videos?",
+        options: ["McFly et Carlito", "Amixem et Joyca", "Pidi et Valouzz", "Léna Situations et Seb"],
+        correctAnswer: "McFly et Carlito",
+    },
+    {
+        question: "4. Which YouTuber is known for his fitness and motivational videos?",
+        options: ["Tibo InShape", "Valek", "Big Jim", "Michou"],
+        correctAnswer: "Tibo InShape",
+    },
+    {
+        question: "5. Who is the creator of the series *10 Minutes to Lose*?",
+        options: ["Mister V", "Cyprien", "Natoo", "PV Nova"],
+        correctAnswer: "Mister V",
+    },
+    {
+        question: "6. Which YouTuber created a song titled *Everything's Fine*?",
+        options: ["Norman", "Squeezie", "Joyca", "McFly et Carlito"],
+        correctAnswer: "Squeezie",
+    },
+    {
+        question: "7. Who is known for her lifestyle and fashion videos on YouTube?",
+        options: ["Léna Situations", "Natoo", "EnjoyPhoenix", "EmmaCakeCup"],
+        correctAnswer: "Léna Situations",
+    },
+    {
+        question: "8. Which YouTuber created a series of videos where he tells *Horrible Stories*?",
+        options: ["Doc Seven", "Squeezie", "David Lafarge", "Amixem"],
+        correctAnswer: "Squeezie",
+    },
+    {
+        question: "9. Which YouTuber is famous for his educational videos on general knowledge?",
+        options: ["Doc Seven", "Nota Bene", "Poisson Fécond", "Hugo Décrypte"],
+        correctAnswer: "Doc Seven",
+    },
+    {
+        question: "10. What is the name of the humorous series created by Norman?",
+        options: ["Norman Makes Videos", "Norman Stories", "Norman's Journal", "Norman Comedy"],
+        correctAnswer: "Norman Makes Videos",
+    },
+    {
+        question: "11. Who is known for his videos on video games and movie reviews?",
+        options: ["Joueur du Grenier", "Amixem", "Bob Lennon", "Mister MV"],
+        correctAnswer: "Joueur du Grenier",
+    },
+    {
+        question: "12. Which YouTuber is famous for his videos on quick and quirky cooking?",
+        options: ["Cyprien", "Sananas", "Andy", "Rémi Gaillard"],
+        correctAnswer: "Sananas",
+    },
+    {
+        question: "13. Who is known for his videos on history and mysteries?",
+        options: ["Nota Bene", "Doc Seven", "Hugo Décrypte", "DirtyBiology"],
+        correctAnswer: "Nota Bene",
+    },
+    {
+        question: "14. Which YouTuber is famous for his videos on animals and nature?",
+        options: ["DirtyBiology", "Poisson Fécond", "Léo Grasset", "Max Bird"],
+        correctAnswer: "Léo Grasset",
+    },
+    {
+        question: "15. Who is known for his videos on science and experiments?",
+        options: ["e-penser", "DirtyBiology", "Max Bird", "Dr Nozman"],
+        correctAnswer: "Dr Nozman",
+    },
+    {
+        question: "16. Which YouTuber is famous for his videos on travel and discoveries?",
+        options: ["Natoo", "Amixem", "Squeezie", "Damon et Jo"],
+        correctAnswer: "Damon et Jo",
+    },
+    {
+        question: "17. Who is known for his videos on extreme challenges and stunts?",
+        options: ["Rémi Gaillard", "Cyrilmp4", "Squeezie", "Michou"],
+        correctAnswer: "Cyrilmp4",
+    },
+    {
+        question: "18. Which YouTuber is famous for his videos on tips and life hacks?",
+        options: ["Sananas", "Andy", "Léna Situations", "Michou"],
+        correctAnswer: "Andy",
+    },
+    {
+        question: "19. Who is known for his videos on movie and series reviews?",
+        options: ["Mister V", "Joueur du Grenier", "Bob Lennon", "Amixem"],
+        correctAnswer: "Bob Lennon",
+    },
+    {
+        question: "20. Which YouTuber is famous for his videos on board games and game nights?",
+        options: ["Amixem", "Squeezie", "Michou", "Joyca"],
+        correctAnswer: "Amixem",
+    },
+    {
+        question: "21. Who is known for his videos on current events and politics analysis?",
+        options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+        correctAnswer: "Hugo Décrypte",
+    },
+    {
+        question: "22. Which YouTuber is famous for his videos on riddles and puzzles?",
+        options: ["Max Bird", "Doc Seven", "Léo Grasset", "Poisson Fécond"],
+        correctAnswer: "Max Bird",
+    },
+    {
+        question: "23. Who is known for his videos on retro video game reviews?",
+        options: ["Joueur du Grenier", "Bob Lennon", "Mister MV", "Amixem"],
+        correctAnswer: "Joueur du Grenier",
+    },
+    {
+        question: "24. Which YouTuber is famous for his videos on social experiments and hidden cameras?",
+        options: ["Rémi Gaillard", "Cyrilmp4", "Squeezie", "Michou"],
+        correctAnswer: "Rémi Gaillard",
+    },
+    {
+        question: "25. Who is known for his videos on international current events analysis?",
+        options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+        correctAnswer: "Hugo Décrypte",
+    },
+    {
+        question: "26. Which YouTuber is famous for his videos on horror movie reviews?",
+        options: ["Bob Lennon", "Joueur du Grenier", "Mister MV", "Amixem"],
+        correctAnswer: "Bob Lennon",
+    },
+    {
+        question: "27. Who is known for his videos on TV series analysis?",
+        options: ["Mister V", "Joueur du Grenier", "Bob Lennon", "Amixem"],
+        correctAnswer: "Mister V",
+    },
+    {
+        question: "28. Which YouTuber is famous for his videos on indie video game reviews?",
+        options: ["Amixem", "Bob Lennon", "Mister MV", "Joueur du Grenier"],
+        correctAnswer: "Mister MV",
+    },
+    {
+        question: "29. Who is known for his videos on cultural current events analysis?",
+        options: ["Hugo Décrypte", "DirtyBiology", "Nota Bene", "Max Bird"],
+        correctAnswer: "Nota Bene",
+    }
+];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map((option) => `
+                            <div class="choice">
+                                <label>
+                                    <input type="radio" name="choice" value="${option}" />
+                                    ${option}
+                                </label>
+                            </div>
+                        `).join('')}
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green"; // Couleur verte pour une bonne réponse
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red"; // Couleur rouge pour une mauvaise réponse
+            }
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

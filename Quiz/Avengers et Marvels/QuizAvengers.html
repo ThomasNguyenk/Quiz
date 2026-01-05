@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://i.pinimg.com/236x/f5/49/29/f54929906423f679bd7d81344749a9a5.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Avengers</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Avengers !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Avengers !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Avengers !</b></h3>
+    <h4 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #00b700, #1a009a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://i.pinimg.com/originals/9b/56/72/9b567242873fcd6c8bc9c1fbcac05b39.jpg'); /* Remplacez 'background.jpg' par le chemin de votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le fond */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans la fenêtre */
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://img.freepik.com/vecteurs-libre/papier-peint-style-bande-dessinee_79603-1248.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            color: #ff0000;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: rgb(255, 0, 0);
+            text-align: center;
+
+        }
+        .choices {
+            margin-bottom: 20px;
+        }
+        .choice {
+            margin: 10px 0;
+            font-size: 1.2em;
+            color: white;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            text-align: center;
+        }
+        button:hover {
+            background-color: #cc0000;
+            text-align: center;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center; /* Centrer le texte horizontalement */
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Centrer verticalement et horizontalement */
+            align-items: center; /* Centrer verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            min-height: 50px; /* Hauteur minimale pour mieux voir le centrage */
+        }
+         /* Styles du pop-up */
+         .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>1 ou plusieurs réponses sont possible</h1>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="container">
+            <div class="timer" id="timer">Temps restant : 30 secondes</div>
+            <div id="quiz-container">
+                <!-- Questions and Answers will be loaded here -->
+            </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "1. Quel est le vrai nom d'Iron Man ?",
+                options: ["Tony Stark", "Steve Rogers", "Bruce Banner", "Thor Odinson"],
+                correctAnswer: "Tony Stark",
+            },
+            {
+                question: "2. Qui est le leader des Avengers ?",
+                options: ["Captain America", "Iron Man", "Thor", "Hulk"],
+                correctAnswer: "Captain America",
+            },
+            {
+                question: "3. Quel est le nom du marteau de Thor ?",
+                options: ["Mjolnir", "Stormbreaker", "Excalibur", "Gungnir"],
+                correctAnswer: "Mjolnir",
+            },
+            {
+                question: "4. Quel est le pouvoir principal de Hulk ?",
+                options: ["Super force", "Vol", "Invisibilité", "Télépathie"],
+                correctAnswer: "Super force",
+            },
+            {
+                question: "5. Qui est l'ennemi juré de Captain America ?",
+                options: ["Red Skull", "Loki", "Thanos", "Ultron"],
+                correctAnswer: "Red Skull",
+            },
+            {
+                question: "6. Quel est le nom de l'organisation dirigée par Nick Fury ?",
+                options: ["S.H.I.E.L.D.", "Hydra", "A.I.M.", "The Ten Rings"],
+                correctAnswer: "S.H.I.E.L.D.",
+            },
+            {
+                question: "7. Qui est le frère adoptif de Thor ?",
+                options: ["Loki", "Odin", "Heimdall", "Balder"],
+                correctAnswer: "Loki",
+            },
+            {
+                question: "8. Quel est le nom du robot créé par Ultron ?",
+                options: ["Vision", "J.A.R.V.I.S.", "F.R.I.D.A.Y.", "Ultron Mark I"],
+                correctAnswer: "Vision",
+            },
+            {
+                question: "9. Quel est le nom de la pierre d'infini qui contrôle le temps ?",
+                options: ["Pierre du Temps", "Pierre de l'Esprit", "Pierre de la Réalité", "Pierre de l'Espace"],
+                correctAnswer: "Pierre du Temps",
+            },
+            {
+                question: "10. Qui est le père de Thor ?",
+                options: ["Odin", "Loki", "Heimdall", "Frigga"],
+                correctAnswer: "Odin",
+            },
+            {
+                question: "11. Quel est le nom du bouclier de Captain America ?",
+                options: ["Vibranium Shield", "Adamantium Shield", "Uru Shield", "Carbonadium Shield"],
+                correctAnswer: "Vibranium Shield",
+            },
+            {
+                question: "12. Qui est le créateur des Avengers dans les comics ?",
+                options: ["Stan Lee", "Jack Kirby", "Steve Ditko", "Joe Simon"],
+                correctAnswer: "Stan Lee",
+            },
+            {
+                question: "13. Quel est le nom du vaisseau spatial des Avengers ?",
+                options: ["Le Quinjet", "Le Helicarrier", "Le Milano", "Le Benatar"],
+                correctAnswer: "Le Quinjet",
+            },
+            {
+                question: "14. Qui est le premier membre recruté par Nick Fury pour les Avengers ?",
+                options: ["Iron Man", "Captain America", "Thor", "Hulk"],
+                correctAnswer: "Iron Man",
+            },
+            {
+                question: "15. Quel est le nom de la base des Avengers ?",
+                options: ["Le Triskelion", "Stark Tower", "Le Sanctuaire", "Le QG des Avengers"],
+                correctAnswer: "Stark Tower",
+            },
+            {
+                question: "16. Qui est le méchant principal dans *Avengers: Infinity War* ?",
+                options: ["Thanos", "Loki", "Ultron", "Red Skull"],
+                correctAnswer: "Thanos",
+            },
+            {
+                question: "17. Quel est le nom de l'épouse de Hawkeye ?",
+                options: ["Laura Barton", "Natasha Romanoff", "Wanda Maximoff", "Pepper Potts"],
+                correctAnswer: "Laura Barton",
+            },
+            {
+                question: "18. Qui est le créateur d'Ultron ?",
+                options: ["Tony Stark", "Bruce Banner", "Hank Pym", "Nick Fury"],
+                correctAnswer: "Tony Stark",
+            },
+            {
+                question: "19. Quel est le nom de l'allié extraterrestre des Avengers ?",
+                options: ["Captain Marvel", "Rocket Raccoon", "Nebula", "Groot"],
+                correctAnswer: "Captain Marvel",
+            },
+            {
+                question: "20. Qui est le dernier membre à rejoindre les Avengers dans *Endgame* ?",
+                options: ["Captain Marvel", "Spider-Man", "Black Panther", "Doctor Strange"],
+                correctAnswer: "Captain Marvel",
+            },
+
+    {
+        question: "21. Quel est le nom du robot créé par Tony Stark pour aider les Avengers ?",
+        options: ["J.A.R.V.I.S.", "Ultron", "Vision", "F.R.I.D.A.Y."],
+        correctAnswer: "J.A.R.V.I.S.",
+    },
+    {
+        question: "22. Qui est le premier méchant affronté par les Avengers dans leur premier film ?",
+        options: ["Loki", "Thanos", "Red Skull", "Ultron"],
+        correctAnswer: "Loki",
+    },
+    {
+        question: "23. Quel est le nom de la planète natale de Thor ?",
+        options: ["Asgard", "Vanaheim", "Midgard", "Jotunheim"],
+        correctAnswer: "Asgard",
+    },
+    {
+        question: "24. Qui est le créateur de l'armure d'Iron Man ?",
+        options: ["Tony Stark", "Obadiah Stane", "Pepper Potts", "J.A.R.V.I.S."],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "25. Quel est le nom du bouclier de Captain America ?",
+        options: ["Vibranium Shield", "Adamantium Shield", "Uru Shield", "Carbonadium Shield"],
+        correctAnswer: "Vibranium Shield",
+    },
+    {
+        question: "26. Qui est le premier membre à mourir dans *Avengers: Infinity War* ?",
+        options: ["Loki", "Vision", "Gamora", "Heimdall"],
+        correctAnswer: "Loki",
+    },
+    {
+        question: "27. Quel est le nom du fils de Thanos ?",
+        options: ["Ebony Maw", "Corvus Glaive", "Proxima Midnight", "Nebula"],
+        correctAnswer: "Nebula",
+    },
+    {
+        question: "28. Qui est le dernier membre à rejoindre les Avengers dans *Endgame* ?",
+        options: ["Captain Marvel", "Spider-Man", "Black Panther", "Doctor Strange"],
+        correctAnswer: "Captain Marvel",
+    },
+    {
+        question: "29. Quel est le nom du vaisseau spatial utilisé par les Gardiens de la Galaxie ?",
+        options: ["Le Necrocraft", "le Milano", " le Star Blaster", "le Benatar", "les Ravagers", "le Dark Aster", "l'Eclector", "le Quinjet", "le Helicarrier"],
+        correctAnswer: "Le Necrocraft, le Star Blaster, les Ravagers, le Dark Aster, l'Eclector et le Milano",
+    },
+    {
+                question: "30. Quel est le nom du royaume des morts dans la mythologie Marvel ?",
+                options: ["Hel", "Valhalla", "Niflheim", "Muspelheim"],
+                correctAnswer: "Hel",
+            },
+            {
+                question: "31. Qui est le créateur de l'armure de War Machine ?",
+                options: ["Tony Stark", "James Rhodes", "Obadiah Stane", "Pepper Potts"],
+                correctAnswer: "Tony Stark",
+            },
+            {
+                question: "32. Quel est le nom du royaume des géants de glace dans la mythologie Marvel ?",
+                options: ["Jotunheim", "Asgard", "Vanaheim", "Midgard"],
+                correctAnswer: "Jotunheim",
+            },
+            {
+                question: "33. Qui est le créateur de l'armure de Spider-Man dans le film *Spider-Man: Homecoming* ?",
+                options: ["Tony Stark", "Peter Parker", "Happy Hogan", "Ned Leeds"],
+                correctAnswer: "Tony Stark",
+            },
+            {
+                question: "34. Quel est le nom du vaisseau spatial utilisé par les Gardiens de la Galaxie ?",
+                options: ["Le Milano", "Le Benatar", "Le Quinjet", "Le Helicarrier"],
+                correctAnswer: "Le Milano",
+            },
+            {
+                question: "35. Qui est le leader des Gardiens de la Galaxie ?",
+                options: ["Star-Lord", "Rocket Raccoon", "Groot", "Drax"],
+                correctAnswer: "Star-Lord",
+            },
+            {
+                question: "36. Quel est le nom de la pierre d'infini qui contrôle l'esprit ?",
+                options: ["Pierre de l'Esprit", "Pierre du Temps", "Pierre de la Réalité", "Pierre de l'Espace"],
+                correctAnswer: "Pierre de l'Esprit",
+            },
+            {
+                question: "37. Qui est le super-héros connu pour son bouclier en vibranium ?",
+                options: ["Captain America", "Black Panther", "Iron Man", "Hawkeye"],
+                correctAnswer: "Captain America",
+            },
+            {
+                question: "38. Quel est le nom du royaume des dieux dans la mythologie Marvel ?",
+                options: ["Asgard", "Midgard", "Vanaheim", "Jotunheim"],
+                correctAnswer: "Asgard",
+            },
+            {
+                question: "39. Qui est le super-héros connu pour son armure en vibranium ?",
+                options: ["Black Panther", "Iron Man", "Captain America", "War Machine"],
+                correctAnswer: "Black Panther",
+            }
+
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

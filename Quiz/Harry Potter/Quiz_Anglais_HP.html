@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        h1 {
+            text-align: center; /* Centre le texte horizontalement */
+        }
+        h2 {
+            text-align: center; /* Centre le texte horizontalement */
+        }
+        h3 {
+            text-align: center; /* Centre le texte horizontalement */
+        }
+    </style>
+    <h1>Welcome to the Quiz :)</h1>
+    <h2>Glad you chose my quiz!</h2>
+    <h3>You are on a Harry Potter themed quiz!</h3>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Potter Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://i.pinimg.com/originals/83/fc/a7/83fca7f0ec14cd7b748c3c9d4069599a.gif'); /* Remplacez 'background.jpg' par le chemin de votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le fond */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans la fenêtre */
+
+
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://66.media.tumblr.com/b83449c4d7334975659229aa5ade59ad/tumblr_n2hm782mK41tqs1heo1_250.gif'); /* Chemin vers votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le conteneur */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans le conteneur */
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            text-align: center; /* Centrer le texte */
+
+        }
+        .choices {
+            margin-bottom: 20px;
+        }
+        .choice {
+            margin: 5px 0;
+            color: white;
+            text-align: center; /* Centrer le texte */
+
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        .answers {
+            margin-top: 20px;
+        }
+        .answer {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <!-- Questions will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Submit Answer</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Restart Quiz</button>
+        <div id="answers-container" class="answers" style="display: none;">
+            <h3>Correct Answers</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+        {
+    question: "What is the first name of Harry Potter's father?",
+    options: ["Severus", "James", "Albus", "Tom"],
+    correctAnswer: "James",
+},
+{
+    question: "Which house is Harry sent to at Hogwarts?",
+    options: ["Hufflepuff", "Ravenclaw", "Slytherin", "Gryffindor"],
+    correctAnswer: "Gryffindor",
+},
+{
+    question: "Who are Harry Potter's two best friends?",
+    options: ["Ron and Hermione", "Ron and Albus Dumbledore", "Draco Malfoy and Dumbledore", "Fred Weasley and Hermione"],
+    correctAnswer: "Ron and Hermione",
+},
+{
+    question: "Who is the head of Hufflepuff house?",
+    options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+    correctAnswer: "Pomona Sprout",
+},
+{
+    question: "Who is the ghost of Hufflepuff?",
+    options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+    correctAnswer: "The Fat Friar",
+},
+{
+    question: "Who is the head of Slytherin house?",
+    options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+    correctAnswer: "Severus Snape",
+},
+{
+    question: "Who is the ghost of Slytherin?",
+    options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+    correctAnswer: "The Bloody Baron",
+},
+{
+    question: "Who is the head of Ravenclaw house?",
+    options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+    correctAnswer: "Filius Flitwick",
+},
+{
+    question: "Who is the ghost of Ravenclaw?",
+    options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+    correctAnswer: "The Grey Lady",
+},
+{
+    question: "Who is the head of Gryffindor house?",
+    options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+    correctAnswer: "Minerva McGonagall",
+},
+{
+    question: "Who is the ghost of Gryffindor?",
+    options: ["Nearly Headless Nick", "The Bloody Baron", "The Grey Lady", "The Fat Friar"],
+    correctAnswer: "Nearly Headless Nick",
+},
+{
+    question: "Which house were Harry Potter, Ron, and Hermione sorted into?",
+    options: ["Ravenclaw", "Gryffindor", "Slytherin", "Hufflepuff"],
+    correctAnswer: "Gryffindor",
+},
+{
+    question: "What subject does Filius Flitwick teach?",
+    options: ["Potions", "Charms", "Defense Against the Dark Arts", "Transfiguration"],
+    correctAnswer: "Charms",
+},
+{
+    question: "What subject does Severus Snape teach?",
+    options: ["Potions", "Charms", "Defense Against the Dark Arts", "Transfiguration"],
+    correctAnswer: "Potions",
+},
+{
+    question: "What subject does Minerva McGonagall teach?",
+    options: ["Potions", "Charms", "Defense Against the Dark Arts", "Transfiguration"],
+    correctAnswer: "Transfiguration",
+},
+{
+    question: "Among the following professors, who is involved in the dark forces (evil forces)?",
+    options: ["Pomona Sprout", "Minerva McGonagall", "Severus Snape", "Filius Flitwick"],
+    correctAnswer: "Severus Snape",
+},
+{
+    question: "What do we call non-magical people?",
+    options: ["Muggles", "Servers", "Descendants", "Wizards"],
+    correctAnswer: "Muggles",
+},
+{
+    question: "How did Harry Potter meet Ron and Hermione?",
+    options: ["In a house", "On a train", "At Hogwarts", "During a Quidditch match"],
+    correctAnswer: "On a train",
+},
+{
+    question: "What is Harry Potter's position in Quidditch?",
+    options: ["Chaser", "Keeper", "Beater", "Seeker"],
+    correctAnswer: "Seeker",
+},
+{
+    question: "How did Harry Potter discover Quidditch?",
+    options: ["By performing a midair rescue on a broomstick", "By getting caught by the professors", "By searching the locker rooms", "Through books"],
+    correctAnswer: "By performing a midair rescue on a broomstick",
+},
+{
+    question: "Who hates Harry Potter?",
+    options: ["The one whose name must not be spoken", "Draco Malfoy", "Severus Snape", "Dumbledore"],
+    correctAnswer: "Draco Malfoy",
+},
+{
+    question: "What does the Gryffindor crest represent?",
+    options: ["A Lion", "A Fox", "Barry Allen", "Batman"],
+    correctAnswer: "A Lion",
+},
+{
+    question: "What does the Slytherin crest represent?",
+    options: ["A Snake", "A Panda", "Mint", "Robin"],
+    correctAnswer: "A Snake",
+},
+{
+    question: "What does the Hufflepuff crest represent?",
+    options: ["A Snake", "A Badger", "Mint", "A student"],
+    correctAnswer: "A Badger",
+},
+{
+    question: "What does the Ravenclaw crest represent?",
+    options: ["A Snake", "A Phoenix", "Mint", "An Eagle"],
+    correctAnswer: "An Eagle",
+}
+
+
+
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const userAnswers = [];
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map(
+                            (option, index) => `
+                        <div class="choice">
+                            <label>
+                                <input type="radio" name="choice" value="${option}" />
+                                ${option}
+                            </label>
+                        </div>
+                    `
+                        )
+                        .join("")}
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Please select an answer!");
+                return;
+            }
+
+            const answer = selectedChoice.value;
+            userAnswers.push({
+                question: quizData[currentQuestionIndex].question,
+                correctAnswer: quizData[currentQuestionIndex].correctAnswer,
+                userAnswer: answer,
+            });
+
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Correct answer!";
+            } else {
+                document.getElementById("result").textContent = "Wrong answer...";
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz Finished!</div>
+                    <div>Your final score is: ${score} out of ${quizData.length}</div>
+                `;
+                document.getElementById("result").textContent = ""; // Clear the result
+                document.getElementById("restart-button").style.display = "inline"; // Show restart button
+                displayAnswers(); // Show the answers
+            }
+        }
+
+        function displayAnswers() {
+            const answersList = document.getElementById("answers-list");
+            answersList.innerHTML = "";
+
+            userAnswers.forEach((answer) => {
+                const answerDiv = document.createElement("div");
+                answerDiv.classList.add("answer");
+                answerDiv.innerHTML = `
+                    <strong>Question:</strong> ${answer.question} <br>
+                    <strong>Your answer:</strong> ${answer.userAnswer} <br>
+                    <strong>Correct answer:</strong> ${answer.correctAnswer} <br>
+                    <hr>
+                `;
+                answersList.appendChild(answerDiv);
+            });
+
+            document.getElementById("answers-container").style.display = "block";
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers.length = 0; // Reset the answers array
+            document.getElementById("restart-button").style.display = "none"; // Hide the restart button
+            displayQuestion(); // Restart the quiz
+            document.getElementById("result").textContent = ""; // Clear the result
+            document.getElementById("answers-container").style.display = "none"; // Hide the answers
+        }
+
+        window.onload = displayQuestion;
+    </script>
+</body>
+</html>

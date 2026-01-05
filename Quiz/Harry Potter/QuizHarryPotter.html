@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://i.pinimg.com/736x/b9/fe/77/b9fe773abc3ece92bd13d77507e3f783.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Harry Potter</title>
+    <style>
+         h1, h2, h3, h4 {
+        text-align: center; /* Centre le texte */
+        font-weight: bold; /* Met le texte en gras */
+        font-size: 3em;
+    }
+    </style>
+    <h1 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Harry Potter :)</b></h1>
+    <h2 style="color: rgb(255, 255, 255);text-align: center; font-weight: bold;"><b>Content que vous ayez choisi mon quiz sur Harry Potter!</b></h2>
+    <h3 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Harry Potter !</b></h3>
+    <h4 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Il y a 39 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #00b700, #1a009a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://i.pinimg.com/originals/83/fc/a7/83fca7f0ec14cd7b748c3c9d4069599a.gif'); /* Remplacez 'background.jpg' par le chemin de votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le fond */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans la fenêtre */
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://wallpaper-house.com/data/out/8/wallpaper2you_258624.gif'); /* Chemin vers votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le conteneur */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans le conteneur */
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(to right, #00ff1a, #2b00ff); /* Dégradé de gauche à droite */
+            -webkit-background-clip: text; /* Applique le dégradé au texte */
+            -webkit-text-fill-color: transparent; /* Texte transparent pour afficher le dégradé */
+            text-align: center;
+        }
+
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff; 
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center; /* Centrer le texte horizontalement */
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Centrer verticalement et horizontalement */
+            align-items: center; /* Centrer verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            min-height: 50px; /* Hauteur minimale pour mieux voir le centrage */
+        }
+        /* Styles du pop-up */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+        <div id="answers-container" style="display: none;">
+            <h3>Vos réponses :</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+    <!-- Le pop-up -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>Merci d'avoir participé !</h2>
+            <p id="popup-message">Votre score final : 0</p>
+            <button onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+        
+    {
+        question: "Question 1/39 : Quel est le prénom du père de Harry Potter ?",
+        options: ["Severus", "James", "Albus", "Tom"],
+        correctAnswer: "James",
+    },
+    {
+        question: "Question 2/39 : Dans quelle maison est envoyé Harry à Poudlard ?",
+        options: ["Poufsouffle", "Serdaigle", "Serpentard", "Gryffondor"],
+        correctAnswer: "Gryffondor",
+    },
+    {
+        question: "Question 3/39 : Quels sont les 2 meilleur(e)s ami(e)s de Harry Potter ?",
+        options: ["Ron et Hermione", "Ron et Albus Dumbledore", "Drago Malefoy et Dumbledore", "Fred Weasley et Hermione"],
+        correctAnswer: "Ron et Hermione",
+    },
+    {
+        question: "Question 4/39 : Quel est le directeur de la maison de Poufsouffle ?",
+        options: ["Pomona Chourave", "Minerva McGonagall", "Severus Rogue", "Filius Flitwick"],
+        correctAnswer: "Pomona Chourave",
+    },
+    {
+        question: "Question 5/39 : Quel est le fantôme de Poufsouffle ?",
+        options: ["Nick Quasi-Sans-Tête", "Le Baron sanglant", "La Dame Grise", "Le Moine Gras"],
+        correctAnswer: "Le Moine Gras",
+    },
+    {
+        question: "Question 6/39 : Quel est le directeur de la maison de Serpentard ?",
+        options: ["Pomona Chourave", "Minerva McGonagall", "Severus Rogue", "Filius Flitwick"],
+        correctAnswer: "Severus Rogue",
+    },
+    {
+        question: "Question 7/39 : Quel est le fantôme de Serpentard ?",
+        options: ["Nick Quasi-Sans-Tête", "Le Baron sanglant", "La Dame Grise", "Le Moine Gras"],
+        correctAnswer: "Le Baron sanglant",
+    },
+    {
+        question: "Question 8/39 : Quel est le directeur de la maison de Serdaigle ?",
+        options: ["Pomona Chourave", "Minerva McGonagall", "Severus Rogue", "Filius Flitwick"],
+        correctAnswer: "Filius Flitwick",
+    },
+    {
+        question: "Question 9/39 : Quel est le fantôme de Serdaigle ?",
+        options: ["Nick Quasi-Sans-Tête", "Le Baron sanglant", "La Dame Grise", "Le Moine Gras"],
+        correctAnswer: "La Dame Grise",
+    },
+    {
+        question: "Question 10/39 : Quel est le directeur de la maison de Gryffondor ?",
+        options: ["Pomona Chourave", "Minerva McGonagall", "Severus Rogue", "Filius Flitwick"],
+        correctAnswer: "Minerva McGonagall",
+    },
+    {
+        question: "Question 11/39 : Quel est le fantôme de Gryffondor ?",
+        options: ["Nick Quasi-Sans-Tête", "Le Baron sanglant", "La Dame Grise", "Le Moine Gras"],
+        correctAnswer: "Nick Quasi-Sans-Tête",
+    },
+    {
+        question: "Question 12/39 : Dans quelle maison ont été envoyés Harry Potter, Ron et Hermione ?",
+        options: ["Serdaigle", "Gryffondor", "Serpentard", "Poufsouffle"],
+        correctAnswer: "Gryffondor",
+    },
+    {
+        question: "Question 13/39 : Quelle matière enseigne Filius Flitwick ?",
+        options: ["Potions", "Sortilèges", "Défense contre les forces du mal", "Métamorphose"],
+        correctAnswer: "Sortilèges",
+    },
+    {
+        question: "Question 14/39 : Quelle matière enseigne Severus Rogue ?",
+        options: ["Potions", "Sortilèges", "Défense contre les forces du mal", "Métamorphose"],
+        correctAnswer: "Potions",
+    },
+    {
+        question: "Question 15/39 : Quelle matière enseigne Minerva McGonagall ?",
+        options: ["Potions", "Sortilèges", "Défense contre les forces du mal", "Métamorphose"],
+        correctAnswer: "Métamorphose",
+    },
+    {
+        question: "Question 16/39 : Parmi les professeurs suivants, qui est/sont dans les forces obscures (forces du mal) ?",
+        options: ["Pomona Chourave", "Minerva McGonagall", "Severus Rogue", "Filius Flitwick"],
+        correctAnswer: "Severus Rogue",
+    },
+    {
+        question: "Question 17/39 : Comment appelle-t-on les personnes non magiques ?",
+        options: ["Des Moldus", "Des serveurs", "Des descendants", "Des magiciens"],
+        correctAnswer: "Des Moldus",
+    },
+    {
+        question: "Question 18/39 : Comment Harry Potter a-t-il rencontré Ron et Hermione ?",
+        options: ["Dans une maison", "Dans un train", "À Poudlard", "Lors d'un match de Quidditch"],
+        correctAnswer: "Dans un train",
+    },
+    {
+        question: "Question 19/39 : Quel est le poste d'Harry Potter au Quidditch ?",
+        options: ["Poursuiveur", "Gardien", "Batteur", "Attrapeur"],
+        correctAnswer: "Attrapeur",
+    },
+    {
+        question: "Question 20/39 : Comment Harry Potter a connu le Quidditch ?",
+        options: ["Par un sauvetage aérien sur un balai", "En se faisant prendre par les profs", "En fouillant dans les vestiaires", "Par des livres"],
+        correctAnswer: "Par un sauvetage aérien sur un balai",
+    },
+    {
+        question: "Question 21/39 : Qui déteste Harry Potter ?",
+        options: ["Le type dont on ne doit pas prononcer le nom", "Drago Malefoy", "Severus Rogue", "Dumbledore"],
+        correctAnswer: "Drago Malefoy",
+    },
+    {
+        question: "Question 22/39 : Que représente le blason des Gryffondor ?",
+        options: ["Un Lion", "Un Renard", "Barry Allen", "Batman"],
+        correctAnswer: "Un Lion",
+    },
+    {
+        question: "Question 23/39 : Que représente le blason des Serpentard ?",
+        options: ["Un Serpent", "Un Panda", "Une Menthe", "Robin"],
+        correctAnswer: "Un Serpent",
+    },
+    {
+        question: "Question 24/39 : Que représente le blason des Poufsouffle ?",
+        options: ["Un Serpent", "Un Blaireau", "Une Menthe", "Un élève"],
+        correctAnswer: "Un Blaireau",
+    },
+    {
+        question: "Question 25/39 : Que représente le blason des Serdaigle ?",
+        options: ["Un Serpent", "Un Phénix", "Une Menthe", "Un Aigle"],
+        correctAnswer: "Un Aigle",
+    },
+    {
+        question: "Question 26/39 : Quel sortilège peut faire voler des objets ?",
+        options: ["Accio", "Alohomora", "Oubliette", "Lumos", "Wingardium Leviosa"],
+        correctAnswer: "Wingardium Leviosa",
+    },
+    {
+        question: "Question 27/39 : Avec quel sortilège peut-on contrôler le corps d'une personne ciblée ?",
+        options: ["Accio", "Alohomora", "Doloris (Endoloris)", "Imperium (impero)", "Wingardium Leviosa"],
+        correctAnswer: "Imperium (impero)",
+    },
+    {
+        question: "Question 28/39 : Qui a offert la cape d'invisibilité à Harry Potter ?",
+        options: ["James Potter", "Dumbledore", "Ron Weasley", "Minerva McGonagall", "Dobby"],
+        correctAnswer: "Dumbledore",
+    },
+    {
+        question: "Question 29/39 : Quel est le nom du chien à trois têtes gardant la Pierre Philosophale ?",
+        options: ["Norbert", "Croûtard", "Pattenrond", "Touffu"],
+        correctAnswer: "Touffu",
+    },
+    {
+        question: "Question 30/39 : Quel est le nom du phénix de Dumbledore ?",
+        options: ["Fumseck", "Hedwige", "Buck", "Aragog"],
+        correctAnswer: "Fumseck",
+    },
+    {
+        question: "Question 31/39 : Quel est le nom du rat de Ron Weasley ?",
+        options: ["Croûtard", "Pattenrond", "Norbert", "Touffu"],
+        correctAnswer: "Croûtard",
+    },
+    {
+        question: "Question 32/39 : Quel est le nom du chat d'Hermione Granger ?",
+        options: ["Croûtard", "Pattenrond", "Norbert", "Touffu"],
+        correctAnswer: "Pattenrond",
+    },
+    {
+        question: "Question 33/39 : Quel est le nom du dragon élevé par Hagrid ?",
+        options: ["Norbert", "Fumseck", "Buck", "Aragog"],
+        correctAnswer: "Norbert",
+    },
+    {
+        question: "Question 34/39 : Quel est le nom de l'araignée géante vivant dans la Forêt Interdite ?",
+        options: ["Aragog", "Norbert", "Buck", "Fumseck"],
+        correctAnswer: "Aragog",
+    },
+    {
+        question: "Question 35/39 : Quel est le nom du centaure qui enseigne à Poudlard ?",
+        options: ["Firenze", "Bane", "Ronan", "Magorian"],
+        correctAnswer: "Firenze",
+    },
+    {
+        question: "Question 36/39 : Quel est le nom de l'elfe de maison qui aide Harry Potter ?",
+        options: ["Dobby", "Kreattur", "Winky", "Hokey"],
+        correctAnswer: "Dobby",
+    },
+    {
+        question: "Question 37/39 : Quel est le nom de l'elfe de maison de la famille Black ?",
+        options: ["Dobby", "Kreattur", "Winky", "Hokey"],
+        correctAnswer: "Kreattur",
+    },
+    {
+        question: "Question 38/39 : Quel est le nom de l'elfe de maison de la famille Croupton ?",
+        options: ["Dobby", "Kreattur", "Winky", "Hokey"],
+        correctAnswer: "Winky",
+    },
+    {
+        question: "Question 39/39 : Quel est le nom du balai de Harry Potter dans le premier film ?",
+        options: ["Nimbus 2000", "Éclair de Feu", "Comète 260", "Balaisor"],
+        correctAnswer: "Nimbus 2000",
+    }
+
+];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

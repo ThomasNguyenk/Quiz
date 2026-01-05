@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://e0.pxfuel.com/wallpapers/295/222/desktop-wallpaper-netflix-red-logo-red-brickwall-netflix-logo-brands-netflix-neon-logo-netflix-thumbnail.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Netfilx</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Netflix !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Netflix !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Netflix !</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://st3.depositphotos.com/1007600/17449/i/450/depositphotos_174490352-stock-photo-light-abstract-gradient-motion-blurred.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container { 
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://plus.unsplash.com/premium_photo-1669530958591-15cbad83785b?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bmV0ZmxpeCUyMDNkfGVufDB8fDB8fHww');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .choices {
+            margin-bottom: 20px;
+            color: #000000;
+        }
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #000000;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+         /* Styles du pop-up */
+         .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Films et Séries Netflix</title>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+    <script>
+        const quizData = [
+            {
+                question: "1. Quelle série Netflix suit les aventures d'un groupe d'enfants dans les années 80 ?",
+                options: ["Stranger Things", "The Witcher", "Dark", "Money Heist"],
+                correctAnswer: "Stranger Things",
+            },
+            {
+                question: "2. Quel film Netflix a remporté l'Oscar du meilleur film en 2021 ?",
+                options: ["The Irishman", "Mank", "Roma", "Nomadland"],
+                correctAnswer: "Nomadland",
+            },
+            {
+                question: "3. Quelle série Netflix est basée sur les livres d'Andrzej Sapkowski ?",
+                options: ["The Witcher", "Shadow and Bone", "The Umbrella Academy", "Altered Carbon"],
+                correctAnswer: "The Witcher",
+            },
+            {
+                question: "4. Quel film Netflix met en scène Ryan Reynolds dans le rôle d'un détective ?",
+                options: ["6 Underground", "Red Notice", "The Adam Project", "Deadpool"],
+                correctAnswer: "Red Notice",
+            },
+            {
+                question: "5. Quelle série Netflix suit une bande de voleurs qui braquent la Monnaie espagnole ?",
+                options: ["Money Heist", "Lupin", "Narcos", "Ozark"],
+                correctAnswer: "Money Heist",
+            },
+            {
+                question: "6. Quel film Netflix est une adaptation du roman de Jane Austen 'Emma' ?",
+                options: ["Enola Holmes", "The Kissing Booth", "To All the Boys I've Loved Before", "Emma"],
+                correctAnswer: "Emma",
+            },
+            {
+                question: "7. Quelle série Netflix suit les aventures d'une jeune sorcière nommée Sabrina ?",
+                options: ["Chilling Adventures of Sabrina", "The Witcher", "Shadow and Bone", "Locke & Key"],
+                correctAnswer: "Chilling Adventures of Sabrina",
+            },
+            {
+                question: "8. Quel film Netflix met en scène Sandra Bullock dans un rôle post-apocalyptique ?",
+                options: ["Bird Box", "The Unforgivable", "Gravity", "Ocean's 8"],
+                correctAnswer: "Bird Box",
+            },
+            {
+                question: "9. Quelle série Netflix est une adaptation des comics de Gerard Way ?",
+                options: ["The Umbrella Academy", "Locke & Key", "The Boys", "Doom Patrol"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "10. Quel film Netflix met en scène Leonardo DiCaprio et Jennifer Lawrence ?",
+                options: ["Don't Look Up", "The Irishman", "The Revenant", "Inception"],
+                correctAnswer: "Don't Look Up",
+            },
+            {
+                question: "11. Quelle série Netflix suit les aventures d'un jeune homme aveugle avec des capacités extraordinaires ?",
+                options: ["Daredevil", "The Punisher", "Jessica Jones", "Luke Cage"],
+                correctAnswer: "Daredevil",
+            },
+            {
+                question: "12. Quel film Netflix est une comédie romantique avec Noah Centineo et Lana Condor ?",
+                options: ["To All the Boys I've Loved Before", "The Kissing Booth", "Tall Girl", "The Perfect Date"],
+                correctAnswer: "To All the Boys I've Loved Before",
+            },
+            {
+                question: "13. Quelle série Netflix est basée sur les histoires de super-héros de Marvel ?",
+                options: ["Daredevil", "The Umbrella Academy", "The Boys", "The Flash"],
+                correctAnswer: "Daredevil",
+            },
+            {
+                question: "14. Quel film Netflix met en scène Chris Hemsworth dans un rôle d'action ?",
+                options: ["Extraction", "Thor: Ragnarok", "Red Notice", "The Adam Project"],
+                correctAnswer: "Extraction",
+            },
+            {
+                question: "15. Quelle série Netflix suit les aventures d'une famille dans le monde du crime ?",
+                options: ["Ozark", "Breaking Bad", "Narcos", "Better Call Saul"],
+                correctAnswer: "Ozark",
+            },
+            {
+                question: "16. Quel film Netflix est une comédie avec Adam Sandler et Jennifer Aniston ?",
+                options: ["Murder Mystery", "Grown Ups", "Just Go with It", "Blended"],
+                correctAnswer: "Murder Mystery",
+            },
+            {
+                question: "17. Quelle série Netflix est une adaptation des livres de Leigh Bardugo ?",
+                options: ["Shadow and Bone", "The Witcher", "Locke & Key", "The Umbrella Academy"],
+                correctAnswer: "Shadow and Bone",
+            },
+            {
+                question: "18. Quel film Netflix met en scène Gal Gadot dans un rôle d'espionne ?",
+                options: ["Red Notice", "Wonder Woman", "Fast & Furious", "Heart of Stone"],
+                correctAnswer: "Red Notice",
+            },
+            {
+                question: "19. Quelle série Netflix suit les aventures d'un groupe de super-héros dysfonctionnels ?",
+                options: ["The Umbrella Academy", "The Boys", "Doom Patrol", "Titans"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "20. Quel film Netflix est une comédie avec Rebel Wilson ?",
+                options: ["Isn't It Romantic", "Pitch Perfect", "The Hustle", "Senior Year"],
+                correctAnswer: "Senior Year",
+            },
+            {
+                question: "21. Quelle série Netflix est une adaptation des livres de Lemony Snicket ?",
+                options: ["A Series of Unfortunate Events", "Locke & Key", "The Umbrella Academy", "Shadow and Bone"],
+                correctAnswer: "A Series of Unfortunate Events",
+            },
+            {
+                question: "22. Quel film Netflix met en scène Millie Bobby Brown dans un rôle fantastique ?",
+                options: ["Enola Holmes", "Stranger Things", "Godzilla vs. Kong", "The Adam Project"],
+                correctAnswer: "Enola Holmes",
+            },
+            {
+                question: "23. Quelle série Netflix suit les aventures d'un groupe de survivants dans un monde post-apocalyptique ?",
+                options: ["The Walking Dead", "Black Summer", "Z Nation", "The 100"],
+                correctAnswer: "Black Summer",
+            },
+            {
+                question: "24. Quel film Netflix est une comédie avec Kevin Hart et Dwayne Johnson ?",
+                options: ["Jumanji: Welcome to the Jungle", "Central Intelligence", "Red Notice", "Hobbs & Shaw"],
+                correctAnswer: "Red Notice",
+            },
+            {
+                question: "25. Quelle série Netflix est une adaptation des livres de C.S. Lewis ?",
+                options: ["The Chronicles of Narnia", "His Dark Materials", "Shadow and Bone", "The Witcher"],
+                correctAnswer: "The Chronicles of Narnia",
+            },
+            {
+                question: "26. Quel film Netflix met en scène Ryan Gosling dans un rôle de pilote ?",
+                options: ["Drive", "Blade Runner 2049", "The Gray Man", "First Man"],
+                correctAnswer: "The Gray Man",
+            },
+            {
+                question: "27. Quelle série Netflix suit les aventures d'un groupe de jeunes super-héros ?",
+                options: ["The Umbrella Academy", "The Boys", "Titans", "Doom Patrol"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "28. Quel film Netflix est une comédie avec Will Smith et Martin Lawrence ?",
+                options: ["Bad Boys for Life", "Bright", "Hancock", "Men in Black"],
+                correctAnswer: "Bad Boys for Life",
+            },
+            {
+                question: "29. Quelle série Netflix est une adaptation des livres de Philip Pullman ?",
+                options: ["His Dark Materials", "Shadow and Bone", "The Witcher", "Locke & Key"],
+                correctAnswer: "His Dark Materials",
+            },
+            {
+                question: "30. Quelle série Netflix suit les aventures d'un groupe de jeunes sorciers et sorcières ?",
+                options: ["The Magicians", "The Order", "Fate: The Winx Saga", "Shadow and Bone"],
+                correctAnswer: "Fate: The Winx Saga",
+            },
+            {
+                question: "31. Quel film Netflix met en scène Charlize Theron dans un rôle d'espionne ?",
+                options: ["Atomic Blonde", "The Old Guard", "Mad Max: Fury Road", "Tully"],
+                correctAnswer: "The Old Guard",
+            },
+            {
+                question: "32. Quelle série Netflix est une adaptation des livres de Cassandra Clare ?",
+                options: ["Shadowhunters", "Locke & Key", "The Umbrella Academy", "The Witcher"],
+                correctAnswer: "Shadowhunters",
+            },
+            {
+                question: "33. Quel film Netflix met en scène Henry Cavill dans un rôle de super-héros ?",
+                options: ["Man of Steel", "The Witcher", "Enola Holmes", "Mission: Impossible - Fallout"],
+                correctAnswer: "The Witcher",
+            },
+            {
+                question: "34. Quelle série Netflix suit les aventures d'un groupe de jeunes criminels ?",
+                options: ["Elite", "Money Heist", "Narcos", "Ozark"],
+                correctAnswer: "Elite",
+            },
+            {
+                question: "35. Quel film Netflix est une comédie avec Melissa McCarthy ?",
+                options: ["The Heat", "Spy", "Bridesmaids", "Thunder Force"],
+                correctAnswer: "Thunder Force",
+            },
+            {
+                question: "36. Quelle série Netflix est une adaptation des livres de Stephen King ?",
+                options: ["The Stand", "Castle Rock", "Locke & Key", "The Outsider"],
+                correctAnswer: "Locke & Key",
+            },
+            {
+                question: "37. Quel film Netflix met en scène Chris Hemsworth dans un rôle de mercenaire ?",
+                options: ["Extraction", "Thor: Ragnarok", "Red Notice", "The Adam Project"],
+                correctAnswer: "Extraction",
+            },
+            {
+                question: "38. Quelle série Netflix suit les aventures d'un groupe de jeunes super-héros ?",
+                options: ["The Umbrella Academy", "The Boys", "Titans", "Doom Patrol"],
+                correctAnswer: "The Umbrella Academy",
+            },
+            {
+                question: "39. Quel film Netflix est une comédie avec Ryan Reynolds et Dwayne Johnson ?",
+                options: ["Red Notice", "Jumanji: Welcome to the Jungle", "Central Intelligence", "Hobbs & Shaw"],
+                correctAnswer: "Red Notice",
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

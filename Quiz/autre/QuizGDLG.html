@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Les Gardiens de la Galaxie !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers des Gardiens de la Galaxie !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Les Gardiens de la Galaxie !</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    <style></style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Les Gardiens de la Galaxie</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://wallpapercave.com/wp/wp4056410.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: white;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://e0.pxfuel.com/wallpapers/165/629/desktop-wallpaper-galaxy-animation-live.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ff8c00, #ff2d55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .timer {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .question {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ff0000;
+        }
+        .choices {
+            margin-bottom: 20px;
+        }
+        .choice {
+            margin: 10px 0;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        .choice label {
+            cursor: pointer;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff2d55;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+         /* Styles du pop-up */
+         .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Les Gardiens de la Galaxie</h1>
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions et réponses seront chargées ici -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+
+    <script>
+        const quizData = [
+        {
+                question: "1. Qui est le chef des Gardiens de la Galaxie ?",
+                options: ["Star-Lord", "Gamora", "Rocket", "Drax"],
+                correctAnswers: ["Star-Lord"],
+            },
+            {
+                question: "2. Quels membres font partie des Gardiens de la Galaxie ?",
+                options: ["Groot", "Nebula", "Mantis", "Yondu"],
+                correctAnswers: ["Groot", "Mantis"],
+            },
+            {
+                question: "3. Quelle est l'origine de Star-Lord ?",
+                options: ["Terrien", "Asgardien", "Kree", "Spartoi"],
+                correctAnswers: ["Terrien", "Spartoi"],
+            },
+            {
+                question: "4. Quel est le vrai nom de Star-Lord ?",
+                options: ["Peter Quill", "Tony Stark", "Steve Rogers", "Bruce Banner"],
+                correctAnswers: ["Peter Quill"],
+            },
+            {
+                question: "5. Quel objet puissant les Gardiens cherchent-ils dans le premier film ?",
+                options: ["La Pierre de l'Infini", "Le Gant de l'Infini", "L'Œil d'Agamotto", "Le Tesseract"],
+                correctAnswers: ["La Pierre de l'Infini"],
+            },
+            {
+                question: "6. Qui est le père de Star-Lord ?",
+                options: ["Ego", "Thanos", "Yondu", "Ronan"],
+                correctAnswers: ["Ego"],
+            },
+            {
+                question: "7. Quelle est la particularité de Groot ?",
+                options: ["Il est un arbre", "Il ne dit que 'Je s'appelle Groot'", "Il peut régénérer", "Toutes ces réponses"],
+                correctAnswers: ["Toutes ces réponses"],
+            },
+            {
+                question: "8. Qui est la sœur adoptive de Gamora ?",
+                options: ["Nebula", "Mantis", "Carol Danvers", "Wanda Maximoff"],
+                correctAnswers: ["Nebula"],
+            },
+            {
+                question: "9. Quel est le métier de Rocket ?",
+                options: ["Mercenaire", "Ingénieur", "Pilote", "Toutes ces réponses"],
+                correctAnswers: ["Toutes ces réponses"],
+            },
+            {
+                question: "10. Quel est le nom du vaisseau des Gardiens ?",
+                options: ["Le Milano", "Le Benatar", "Le Quadrant", "Le Bowie"],
+                correctAnswers: ["Le Milano", "Le Benatar"],
+            },
+            {
+                question: "11. Qui est le créateur de Rocket ?",
+                options: ["Les Sovereign", "Les High Evolutionary", "Les Kree", "Les Nova Corps"],
+                correctAnswers: ["Les High Evolutionary"],
+            },
+            {
+                question: "12. Quel est le nom de la planète natale de Drax ?",
+                options: ["Titan", "Xandar", "Krypton", "Kylos"],
+                correctAnswers: ["Kylos"],
+            },
+            {
+                question: "13. Qui joue le rôle de Star-Lord ?",
+                options: ["Chris Pratt", "Chris Hemsworth", "Chris Evans", "Chris Pine"],
+                correctAnswers: ["Chris Pratt"],
+            },
+            {
+                question: "14. Quel est le nom de la pierre que les Gardiens cherchent dans le premier film ?",
+                options: ["Pierre du Pouvoir", "Pierre de l'Âme", "Pierre de l'Espace", "Pierre de la Réalité"],
+                correctAnswers: ["Pierre du Pouvoir"],
+            },
+            {
+                question: "15. Qui est le principal antagoniste dans le premier film ?",
+                options: ["Thanos", "Ronan", "Ego", "Yondu"],
+                correctAnswers: ["Ronan"],
+            },
+            {
+                question: "16. Quel est le nom de la musique préférée de Star-Lord ?",
+                options: ["Come and Get Your Love", "Hooked on a Feeling", "Mr. Blue Sky", "Ain't No Mountain High Enough"],
+                correctAnswers: ["Come and Get Your Love"],
+            },
+            {
+                question: "17. Qui est le réalisateur des deux premiers films des Gardiens de la Galaxie ?",
+                options: ["Joss Whedon", "James Gunn", "Taika Waititi", "Russo Brothers"],
+                correctAnswers: ["James Gunn"],
+            },
+            {
+                question: "18. Quel est le nom de la prison où les Gardiens se rencontrent ?",
+                options: ["La Prison de la Nébuleuse", "La Prison de Kyln", "La Prison de Xandar", "La Prison de Sakaar"],
+                correctAnswers: ["La Prison de Kyln"],
+            },
+            {
+                question: "19. Qui est le père de Gamora ?",
+                options: ["Thanos", "Ego", "Yondu", "Ronan"],
+                correctAnswers: ["Thanos"],
+            },
+            {
+                question: "20. Quel est le nom de la planète d'Ego ?",
+                options: ["Ego", "Titan", "Xandar", "Morag"],
+                correctAnswers: ["Ego"],
+            },
+            {
+                question: "21. Qui est le leader des Ravagers ?",
+                options: ["Yondu", "Rocket", "Nebula", "Drax"],
+                correctAnswers: ["Yondu"],
+            },
+            {
+                question: "22. Quel est le nom du chien cosmique dans le deuxième film ?",
+                options: ["Cosmo", "Rocket", "Groot", "Fang"],
+                correctAnswers: ["Cosmo"],
+            },
+            {
+                question: "23. Qui est le créateur de la Batterie Quantique ?",
+                options: ["Rocket", "Quill", "Yondu", "Nebula"],
+                correctAnswers: ["Rocket"],
+            },
+            {
+                question: "24. Quel est le nom de la planète natale de Gamora ?",
+                options: ["Zen-Whoberi", "Titan", "Xandar", "Kylos"],
+                correctAnswers: ["Zen-Whoberi"],
+            },
+            {
+                question: "25. Qui est le frère de Star-Lord dans le deuxième film ?",
+                options: ["Ego", "Mantis", "Rocket", "Nebula"],
+                correctAnswers: ["Mantis"],
+            },
+            {
+                question: "26. Quel est le nom du groupe de musique préféré de Star-Lord ?",
+                options: ["The Jackson 5", "The Beatles", "The Runaways", "The Awesome Mix"],
+                correctAnswers: ["The Awesome Mix"],
+            },
+            {
+                question: "27. Qui est le créateur de la Batterie Quantique ?",
+                options: ["Rocket", "Quill", "Yondu", "Nebula"],
+                correctAnswers: ["Rocket"],
+            },
+            {
+                question: "28. Quel est le nom de la planète natale de Drax ?",
+                options: ["Titan", "Xandar", "Krypton", "Kylos"],
+                correctAnswers: ["Kylos"],
+            },
+            {
+                question: "29. Qui est le leader des Ravagers ?",
+                options: ["Yondu", "Rocket", "Nebula", "Drax"],
+                correctAnswers: ["Yondu"],
+            },
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30;
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red";
+                } else {
+                    timerElement.style.color = "white";
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white";
+        }
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map((option) => `
+                            <div class="choice">
+                                <label>
+                                    <input type="checkbox" name="choice" value="${option}" />
+                                    ${option}
+                                </label>
+                            </div>
+                        `).join('')}
+                </div>
+            `;
+            resetTimer();
+            startTimer();
+        }
+
+        function submitAnswer() {
+            const selectedChoices = document.querySelectorAll('input[name="choice"]:checked');
+            if (selectedChoices.length === 0) {
+                alert("Veuillez sélectionner au moins une réponse !");
+                return;
+            }
+
+            const selectedAnswers = Array.from(selectedChoices).map(choice => choice.value);
+            const correctAnswers = quizData[currentQuestionIndex].correctAnswers;
+
+            const isCorrect = selectedAnswers.length === correctAnswers.length &&
+                              selectedAnswers.every(answer => correctAnswers.includes(answer));
+
+            if (isCorrect) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+
+            stopTimer();
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white";
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

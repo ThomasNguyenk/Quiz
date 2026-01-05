@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"> 
+    <style>
+         h1, h2, h3, h4 {
+        text-align: center; /* Centre le texte */
+        font-weight: bold; /* Met le texte en gras */
+    }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b> Bienvenue sur le Quiz Marvel:) </b></h1>
+    <h2 style="color: rgb(255, 255, 255);text-align: center; font-weight: bold;"><b>Content que vous ayez choisi mon quiz sur Marvel!</b></h2>
+    <h3 style="color: rgb(72, 255, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème de Marvel !</b></h3>
+    <h4 style="color: rgb(255, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 39 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Marvel</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #00b700, #1a009a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://img.over-blog-kiwi.com/1/18/82/28/20150514/ob_ef3456_avengers-wallpaper-10464867.jpg'); /* Remplacez 'background.jpg' par le chemin de votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le fond */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans la fenêtre */
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://static.hitek.fr/img/actualite/2017/07/26/w_captain-america-civil-war-4-wallpaper-1920x1080.jpg'); /* Chemin vers votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le conteneur */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans le conteneur */
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(to right, #00ff1a, #2b00ff); /* Dégradé de gauche à droite */
+            -webkit-background-clip: text; /* Applique le dégradé au texte */
+            -webkit-text-fill-color: transparent; /* Texte transparent pour afficher le dégradé */
+            text-align: center; /* Centrer le texte */
+        }
+
+
+        .choices {
+            margin-bottom: 20px;
+            color: #000000; 
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-weight: bold;
+            color: #000000;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            text-align: center;
+        }
+        button:hover {
+            background-color: #45a049;
+            text-align: center;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center; /* Centrer le texte horizontalement */
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Centrer verticalement et horizontalement */
+            align-items: center; /* Centrer verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            min-height: 50px; /* Hauteur minimale pour mieux voir le centrage */
+        }
+        /* Styles du pop-up */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+        <div id="answers-container" style="display: none;">
+            <h3>Vos réponses :</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+    <!-- Le pop-up -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>Merci d'avoir participé !</h2>
+            <p id="popup-message">Votre score final : 0</p>
+            <button onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+    {
+        question: "Question 1/39 : Quel est le nom civil d'Iron Man ?",
+        options: ["Tony Stark", "Bruce Wayne", "Clark Kent", "Steve Rogers"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 2/39 : Quel matériau compose le bouclier de Captain America ?",
+        options: ["Vibranium", "Adamantium", "Fer", "Or"],
+        correctAnswer: "Vibranium",
+    },
+    {
+        question: "Question 3/39 : Quel super-héros est surnommé 'Le dieu du tonnerre' ?",
+        options: ["Thor", "Loki", "Hulk", "Black Panther"],
+        correctAnswer: "Thor",
+    },
+    {
+        question: "Question 4/39 : Quel est le vrai nom de Black Widow ?",
+        options: ["Natasha Romanoff", "Wanda Maximoff", "Carol Danvers", "Peggy Carter"],
+        correctAnswer: "Natasha Romanoff",
+    },
+    {
+        question: "Question 5/39 : Dans quel pays se situe Wakanda, la terre de Black Panther ?",
+        options: ["Afrique", "Europe", "Asie", "Amérique du Sud"],
+        correctAnswer: "Afrique",
+    },
+    {
+        question: "Question 6/39 : Quel est le nom du marteau de Thor ?",
+        options: ["Mjolnir", "Stormbreaker", "Excalibur", "Gungnir"],
+        correctAnswer: "Mjolnir",
+    },
+    {
+        question: "Question 7/39 : Quel super-héros est surnommé 'Le géant vert' ?",
+        options: ["Hulk", "Thor", "Iron Man", "Ant-Man"],
+        correctAnswer: "Hulk",
+    },
+    {
+        question: "Question 8/39 : Quel est le pouvoir principal de Doctor Strange ?",
+        options: ["La maîtrise de la magie", "La super-force", "Le vol", "L'invisibilité"],
+        correctAnswer: "La maîtrise de la magie",
+    },
+    {
+        question: "Question 9/39 : Qui est le leader des Gardiens de la Galaxie ?",
+        options: ["Star-Lord", "Rocket Raccoon", "Groot", "Drax"],
+        correctAnswer: "Star-Lord",
+    },
+    {
+        question: "Question 10/39 : Quelle est la pierre de l'infini qui permet de contrôler le temps ?",
+        options: ["La pierre du Temps", "La pierre de l'Esprit", "La pierre de la Réalité", "La pierre de l'Espace"],
+        correctAnswer: "La pierre du Temps",
+    },
+    {
+        question: "Question 11/39 : Quel super-héros est interprété par Tom Holland dans le MCU ?",
+        options: ["Spider-Man", "Iron Man", "Ant-Man", "Hawkeye"],
+        correctAnswer: "Spider-Man",
+    },
+    {
+        question: "Question 12/39 : Quelle organisation est dirigée par Nick Fury ?",
+        options: ["S.H.I.E.L.D.", "Hydra", "Avengers", "X-Men"],
+        correctAnswer: "S.H.I.E.L.D.",
+    },
+    {
+        question: "Question 13/39 : Qui est le frère adoptif de Thor ?",
+        options: ["Loki", "Odin", "Hela", "Baldur"],
+        correctAnswer: "Loki",
+    },
+    {
+        question: "Question 14/39 : Quelle est l'identité civile de Captain America ?",
+        options: ["Steve Rogers", "Bucky Barnes", "Tony Stark", "Sam Wilson"],
+        correctAnswer: "Steve Rogers",
+    },
+    {
+        question: "Question 15/39 : Quel super-héros utilise un arc comme arme principale ?",
+        options: ["Hawkeye", "Black Widow", "Iron Man", "Doctor Strange"],
+        correctAnswer: "Hawkeye",
+    },
+    {
+        question: "Question 16/39 : Quelle est la pierre d'infini que Vision possède sur son front ?",
+        options: ["La pierre de l'Esprit", "La pierre du Temps", "La pierre de l'Espace", "La pierre de la Réalité"],
+        correctAnswer: "La pierre de l'Esprit",
+    },
+    {
+        question: "Question 17/39 : Quel super-héros est connu sous le nom de 'T'Challa' ?",
+        options: ["Black Panther", "Falcon", "Hawkeye", "War Machine"],
+        correctAnswer: "Black Panther",
+    },
+    {
+        question: "Question 18/39 : Qui a créé Ultron ?",
+        options: ["Tony Stark", "Bruce Banner", "Hank Pym", "Nick Fury"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 19/39 : Comment s'appelle la sœur de Wanda Maximoff ?",
+        options: ["Pietro Maximoff", "Elle n'a pas de sœur", "Natasha Romanoff", "Monica Rambeau"],
+        correctAnswer: "Elle n'a pas de sœur",
+    },
+    {
+        question: "Question 20/39 : Quel super-héros peut rétrécir à la taille d'une fourmi ?",
+        options: ["Ant-Man", "Spider-Man", "Hulk", "Black Panther"],
+        correctAnswer: "Ant-Man",
+    },
+    {
+        question: "Question 21/39 : Dans quel film Thanos obtient-il sa première pierre d'infini ?",
+        options: ["Avengers: Infinity War", "Les Gardiens de la Galaxie", "Thor: Ragnarok", "Doctor Strange"],
+        correctAnswer: "Les Gardiens de la Galaxie",
+    },
+    {
+        question: "Question 22/39 : Qui est l'amoureux de Pepper Potts ?",
+        options: ["Tony Stark", "Steve Rogers", "Bruce Banner", "Clint Barton"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 23/39 : Quelle pierre d'infini est rouge ?",
+        options: ["La pierre de la Réalité", "La pierre de l'Esprit", "La pierre de l'Espace", "La pierre du Pouvoir"],
+        correctAnswer: "La pierre de la Réalité",
+    },
+    {
+        question: "Question 24/39 : Qui est Gamora ?",
+        options: ["La fille adoptive de Thanos", "La sœur de Loki", "Une espionne de S.H.I.E.L.D.", "Une guerrière d'Asgard"],
+        correctAnswer: "La fille adoptive de Thanos",
+    },
+    {
+        question: "Question 25/39 : Qui est le créateur des bandes dessinées Marvel célèbres comme Spider-Man et Iron Man ?",
+        options: ["Stan Lee", "Jack Kirby", "Steve Ditko", "Joe Simon"],
+        correctAnswer: "Stan Lee",
+    },
+    {
+        question: "Question 26/39 : Quel super-héros est connu pour son humour sarcastique et son costume rouge ?",
+        options: ["Deadpool", "Spider-Man", "Iron Man", "Hawkeye"],
+        correctAnswer: "Deadpool",
+    },
+    {
+        question: "Question 27/39 : Quel super-héros est surnommé 'Le Soldat de l'Hiver' ?",
+        options: ["Bucky Barnes", "Steve Rogers", "Tony Stark", "Clint Barton"],
+        correctAnswer: "Bucky Barnes",
+    },
+    {
+        question: "Question 28/39 : Quel super-héros possède un costume conçu avec du vibranium ?",
+        options: ["Black Panther", "Iron Man", "Hawkeye", "Thor"],
+        correctAnswer: "Black Panther",
+    },
+    {
+        question: "Question 29/39 : Quelle héroïne est connue sous le nom de Captain Marvel ?",
+        options: ["Carol Danvers", "Natasha Romanoff", "Wanda Maximoff", "Maria Hill"],
+        correctAnswer: "Carol Danvers",
+    },
+    {
+        question: "Question 30/39 : Quel est le nom du royaume d'Asgard dans la mythologie Marvel ?",
+        options: ["Asgard", "Midgard", "Vanaheim", "Jotunheim"],
+        correctAnswer: "Asgard",
+    },
+    {
+        question: "Question 31/39 : Qui est le père de Thor dans la mythologie Marvel ?",
+        options: ["Odin", "Loki", "Heimdall", "Frigga"],
+        correctAnswer: "Odin",
+    },
+    {
+        question: "Question 32/39 : Quel est le nom du vaisseau spatial des Gardiens de la Galaxie ?",
+        options: ["Le Milano", "Le Benatar", "Le Quinjet", "Le Helicarrier"],
+        correctAnswer: "Le Milano",
+    },
+    {
+        question: "Question 33/39 : Qui est le créateur de l'armure d'Iron Man ?",
+        options: ["Tony Stark", "Obadiah Stane", "Pepper Potts", "J.A.R.V.I.S."],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 34/39 : Quel est le nom du robot assistant de Tony Stark ?",
+        options: ["J.A.R.V.I.S.", "Ultron", "Vision", "Friday"],
+        correctAnswer: "J.A.R.V.I.S.",
+    },
+    {
+        question: "Question 35/39 : Qui est le leader des Avengers dans le film 'Avengers: Endgame' ?",
+        options: ["Captain America", "Iron Man", "Thor", "Hulk"],
+        correctAnswer: "Captain America",
+    },
+    {
+        question: "Question 36/39 : Quel est le nom du royaume des morts dans la mythologie Marvel ?",
+        options: ["Hel", "Valhalla", "Niflheim", "Muspelheim"],
+        correctAnswer: "Hel",
+    },
+    {
+        question: "Question 37/39 : Qui est le créateur de l'armure de War Machine ?",
+        options: ["Tony Stark", "James Rhodes", "Obadiah Stane", "Pepper Potts"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 38/39 : Quel est le nom du royaume des géants de glace dans la mythologie Marvel ?",
+        options: ["Jotunheim", "Asgard", "Vanaheim", "Midgard"],
+        correctAnswer: "Jotunheim",
+    },
+    {
+        question: "Question 39/39 : Qui est le créateur de l'armure de Spider-Man dans le film 'Spider-Man: Homecoming' ?",
+        options: ["Tony Stark", "Peter Parker", "Happy Hogan", "Ned Leeds"],
+        correctAnswer: "Tony Stark",
+    }
+
+
+];
+
+let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

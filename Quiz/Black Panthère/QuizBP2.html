@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"> 
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #00ff1a, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    <h1><b>Bienvenue sur le Quiz :)</b></h1>
+    <h2><b>Content que vous ayez choisi mon quiz !</b></h2>
+    <h3><b>Vous êtes sur un quiz sur le Thème Black Panther !</b></h3>
+    <h4><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Black Panther</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://images.alphacoders.com/128/1282239.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://image.over-blog.com/FgmVeBwuHYlvlq9K7y3AniHgpeU=/filters:no_upscale()/image%2F1038537%2F20230125%2Fob_a294d5_wakanda-forever-1.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            background: rgb(255, 255, 255);
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #ff0000;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center; /* Centrer le texte horizontalement */
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Centrer verticalement et horizontalement */
+            align-items: center; /* Centrer verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            min-height: 50px; /* Hauteur minimale pour mieux voir le centrage */
+        }
+        /* Styles du pop-up */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+        <div id="answers-container" style="display: none;">
+            <h3>Vos réponses :</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+        {
+            question: "1. Quel est l'objectif principal de Killmonger ?",
+            options: ["Prendre le trône de Wakanda", "Détruire Wakanda", "Exposer Wakanda au monde", "Réconcilier Wakanda et le monde extérieur"],
+            correctAnswer: "Prendre le trône de Wakanda",
+        },
+        {
+            question: "2. Quel est le vrai nom de Black Panther ?",
+            options: ["T'Chaka", "T'Challa", "M'Baku", "Killmonger"],
+            correctAnswer: "T'Challa",
+        },
+        {
+            question: "3. Quel est le nom du pays fictif dirigé par Black Panther ?",
+            options: ["Zamunda", "Wakanda", "Genosha", "Latveria"],
+            correctAnswer: "Wakanda",
+        },
+        {
+            question: "4. Quelle est la ressource précieuse du Wakanda ?",
+            options: ["Vibranium", "Adamantium", "Uru", "Kryptonite"],
+            correctAnswer: "Vibranium",
+        },
+        {
+            question: "5. Qui est le principal ennemi de Black Panther dans le film de 2018 ?",
+            options: ["Ulysses Klaue", "Killmonger", "M'Baku", "Thanos"],
+            correctAnswer: "Killmonger",
+        },
+        {
+            question: "6. Quel acteur joue le rôle de Black Panther dans le MCU ?",
+            options: ["Chadwick Boseman", "Michael B. Jordan", "Idris Elba", "Denzel Washington"],
+            correctAnswer: "Chadwick Boseman",
+        },
+        {
+            question: "7. Quelle est la relation entre T'Challa et Killmonger ?",
+            options: ["Frères", "Cousins", "Amis d'enfance", "Ils ne sont pas liés"],
+            correctAnswer: "Cousins",
+        },
+        {
+            question: "8. Qui est la sœur de T'Challa ?",
+            options: ["Nakia", "Shuri", "Okoye", "Ramonda"],
+            correctAnswer: "Shuri",
+        },
+        {
+            question: "9. Quel est le nom de la garde royale du Wakanda ?",
+            options: ["Les Dora Milaje", "Les Avengers", "Les Midnight Angels", "Les Wakanda Warriors"],
+            correctAnswer: "Les Dora Milaje",
+        },
+        {
+            question: "10. Quel est le nom du père de T'Challa ?",
+            options: ["T'Chaka", "M'Baku", "Zuri", "N'Jobu"],
+            correctAnswer: "T'Chaka",
+        },
+        {
+            question: "11. Quel est le nom de la mère de T'Challa ?",
+            options: ["Ramonda", "Nakia", "Shuri", "Okoye"],
+            correctAnswer: "Ramonda",
+        },
+        {
+            question: "12. Qui est le réalisateur du film *Black Panther* (2018) ?",
+            options: ["Ryan Coogler", "Ava DuVernay", "Taika Waititi", "Russo Brothers"],
+            correctAnswer: "Ryan Coogler",
+        },
+        {
+            question: "13. Quel est le nom de la technologie utilisée par Shuri ?",
+            options: ["Vibranium Tech", "Wakandan Tech", "Panther Tech", "Kimoyo Beads"],
+            correctAnswer: "Kimoyo Beads",
+        },
+        {
+            question: "14. Quel est le nom du guerrier de la tribu Jabari ?",
+            options: ["M'Baku", "W'Kabi", "Zuri", "N'Jadaka"],
+            correctAnswer: "M'Baku",
+        },
+        {
+            question: "15. Quel est le nom du vaisseau utilisé par les Wakandais ?",
+            options: ["Panther Jet", "Royal Talon Fighter", "Wakanda Cruiser", "Vibranium Shuttle"],
+            correctAnswer: "Royal Talon Fighter",
+        },
+        {
+            question: "16. Quel est le nom du chat sauvage qui apparaît dans le film ?",
+            options: ["Lion Noir", "Panther Noire", "White Wolf", "Black Jaguar"],
+            correctAnswer: "White Wolf",
+        },
+        {
+            question: "17. Quel est le nom du personnage joué par Andy Serkis ?",
+            options: ["Ulysses Klaue", "Killmonger", "Zuri", "W'Kabi"],
+            correctAnswer: "Ulysses Klaue",
+        },
+        {
+            question: "18. Quel est le nom du personnage joué par Lupita Nyong'o ?",
+            options: ["Nakia", "Shuri", "Okoye", "Ramonda"],
+            correctAnswer: "Nakia",
+        },
+        {
+            question: "19. Quel est le nom du personnage joué par Danai Gurira ?",
+            options: ["Nakia", "Shuri", "Okoye", "Ramonda"],
+            correctAnswer: "Okoye",
+        },
+        {
+            question: "20. Quel est le nom du personnage joué par Winston Duke ?",
+            options: ["M'Baku", "W'Kabi", "Zuri", "N'Jadaka"],
+            correctAnswer: "M'Baku",
+        },
+        {
+            question: "21. Quel est le nom du personnage joué par Angela Bassett ?",
+            options: ["Ramonda", "Nakia", "Shuri", "Okoye"],
+            correctAnswer: "Ramonda",
+        },
+        {
+            question: "22. Quel est le nom de la tribu montagnarde du Wakanda ?",
+            options: ["Jabari", "Border Tribe", "River Tribe", "Mining Tribe"],
+            correctAnswer: "Jabari",
+        },
+        {
+            question: "23. Quel est le nom du guerrier loyal à Killmonger ?",
+            options: ["W'Kabi", "M'Baku", "Zuri", "N'Jobu"],
+            correctAnswer: "W'Kabi",
+        },
+        {
+            question: "24. Quel est le nom du personnage joué par Forest Whitaker ?",
+            options: ["Zuri", "T'Chaka", "N'Jobu", "W'Kabi"],
+            correctAnswer: "Zuri",
+        },
+        {
+            question: "25. Quel est le nom de la fleur qui donne ses pouvoirs à Black Panther ?",
+            options: ["Fleur du Vibranium", "Fleur Cœur de Wakanda", "Fleur Étoile Noire", "Fleur Panthère"],
+            correctAnswer: "Fleur Cœur de Wakanda",
+        },
+        {
+            question: "26. Quel est le nom du rituel pour devenir Black Panther ?",
+            options: ["Rituel du Vibranium", "Rituel de la Panthère", "Rituel du Défi", "Rituel du Trône"],
+            correctAnswer: "Rituel du Défi",
+        },
+        {
+            question: "27. Quel est le nom du personnage joué par Sterling K. Brown ?",
+            options: ["N'Jobu", "Zuri", "W'Kabi", "T'Chaka"],
+            correctAnswer: "N'Jobu",
+        },
+        {
+            question: "28. Quel est le nom du personnage joué par Martin Freeman ?",
+            options: ["Everett Ross", "Ulysses Klaue", "Zuri", "W'Kabi"],
+            correctAnswer: "Everett Ross",
+        },
+        {
+            question: "29. Quel est le nom du personnage joué par John Kani ?",
+            options: ["T'Chaka", "Zuri", "N'Jobu", "W'Kabi"],
+            correctAnswer: "T'Chaka",
+        },
+            // Add other questions here...
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

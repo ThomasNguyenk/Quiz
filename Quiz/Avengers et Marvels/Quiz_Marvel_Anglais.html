@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"> 
+    <style>
+         h1, h2, h3, h4 {
+        text-align: center; /* Centre le texte */
+        font-weight: bold; /* Met le texte en gras */
+    }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b> Bienvenue sur le Quiz :) </b></h1>
+    <h2 style="color: rgb(255, 255, 255);text-align: center; font-weight: bold;"><b>Content que vous ayez choisi mon quiz !</b></h2>
+    <h3 style="color: rgb(72, 255, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Harry Potter !</b></h3>
+    <h4 style="color: rgb(255, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Marvel</title>
+    <style>
+   
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://img.over-blog-kiwi.com/1/18/82/28/20150514/ob_ef3456_avengers-wallpaper-10464867.jpg'); /* Remplacez 'background.jpg' par le chemin de votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le fond */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans la fenêtre */
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://static.hitek.fr/img/actualite/2017/07/26/w_captain-america-civil-war-4-wallpaper-1920x1080.jpg'); /* Chemin vers votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le conteneur */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans le conteneur */
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(to right, #00ff1a, #2b00ff); /* Dégradé de gauche à droite */
+            -webkit-background-clip: text; /* Applique le dégradé au texte */
+            -webkit-text-fill-color: transparent; /* Texte transparent pour afficher le dégradé */
+            text-align: center; /* Centrer le texte */
+        }
+
+
+        .choices {
+            margin-bottom: 20px;
+            color: #000000; 
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-weight: bold;
+            color: #000000;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            text-align: center;
+        }
+        button:hover {
+            background-color: #45a049;
+            text-align: center;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        /* Styles du pop-up */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <!-- Questions will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+        <div id="answers-container" style="display: none;">
+            <h3>Vos réponses :</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+    <!-- Le pop-up -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>Merci d'avoir participé !</h2>
+            <p id="popup-message">Votre score final : 0</p>
+            <button onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+    {
+        question: "Question 1/29: What is Iron Man's civilian name?",
+        options: ["Tony Stark", "Bruce Wayne", "Clark Kent", "Steve Rogers"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 2/29: What material is Captain America's shield made of?",
+        options: ["Vibranium", "Adamantium", "Iron", "Gold"],
+        correctAnswer: "Vibranium",
+    },
+    {
+        question: "Question 3/29: Which superhero is nicknamed 'The God of Thunder'?",
+        options: ["Thor", "Loki", "Hulk", "Black Panther"],
+        correctAnswer: "Thor",
+    },
+    {
+        question: "Question 4/29: What is Black Widow's real name?",
+        options: ["Natasha Romanoff", "Wanda Maximoff", "Carol Danvers", "Peggy Carter"],
+        correctAnswer: "Natasha Romanoff",
+    },
+    {
+        question: "Question 5/29: In which country is Wakanda, the land of Black Panther, located?",
+        options: ["Africa", "Europe", "Asia", "South America"],
+        correctAnswer: "Africa",
+    },
+    {
+        question: "Question 6/29: What is the name of Thor's hammer?",
+        options: ["Mjolnir", "Stormbreaker", "Excalibur", "Gungnir"],
+        correctAnswer: "Mjolnir",
+    },
+    {
+        question: "Question 7/29: Which superhero is nicknamed 'The Green Giant'?",
+        options: ["Hulk", "Thor", "Iron Man", "Ant-Man"],
+        correctAnswer: "Hulk",
+    },
+    {
+        question: "Question 8/29: What is Doctor Strange's main power?",
+        options: ["Mastery of magic", "Super strength", "Flight", "Invisibility"],
+        correctAnswer: "Mastery of magic",
+    },
+    {
+        question: "Question 9/29: Who is the leader of the Guardians of the Galaxy?",
+        options: ["Star-Lord", "Rocket Raccoon", "Groot", "Drax"],
+        correctAnswer: "Star-Lord",
+    },
+    {
+        question: "Question 10/29: Which Infinity Stone allows control over time?",
+        options: ["Time Stone", "Mind Stone", "Reality Stone", "Space Stone"],
+        correctAnswer: "Time Stone",
+    },
+    {
+        question: "Question 11/29: Which superhero is played by Tom Holland in the MCU?",
+        options: ["Spider-Man", "Iron Man", "Ant-Man", "Hawkeye"],
+        correctAnswer: "Spider-Man",
+    },
+    {
+        question: "Question 12/29: Which organization is led by Nick Fury?",
+        options: ["S.H.I.E.L.D.", "Hydra", "Avengers", "X-Men"],
+        correctAnswer: "S.H.I.E.L.D.",
+    },
+    {
+        question: "Question 13/29: Who is Thor's adoptive brother?",
+        options: ["Loki", "Odin", "Hela", "Baldur"],
+        correctAnswer: "Loki",
+    },
+    {
+        question: "Question 14/29: What is Captain America's civilian identity?",
+        options: ["Steve Rogers", "Bucky Barnes", "Tony Stark", "Sam Wilson"],
+        correctAnswer: "Steve Rogers",
+    },
+    {
+        question: "Question 15/29: Which superhero uses a bow as their main weapon?",
+        options: ["Hawkeye", "Black Widow", "Iron Man", "Doctor Strange"],
+        correctAnswer: "Hawkeye",
+    },
+    {
+        question: "Question 16/29: Which Infinity Stone does Vision possess on his forehead?",
+        options: ["Mind Stone", "Time Stone", "Space Stone", "Reality Stone"],
+        correctAnswer: "Mind Stone",
+    },
+    {
+        question: "Question 17/29: Which superhero is known as 'T'Challa'?",
+        options: ["Black Panther", "Falcon", "Hawkeye", "War Machine"],
+        correctAnswer: "Black Panther",
+    },
+    {
+        question: "Question 18/29: Who created Ultron?",
+        options: ["Tony Stark", "Bruce Banner", "Hank Pym", "Nick Fury"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 19/29: What is the name of Wanda Maximoff's sister?",
+        options: ["Pietro Maximoff", "She doesn't have a sister", "Natasha Romanoff", "Monica Rambeau"],
+        correctAnswer: "She doesn't have a sister",
+    },
+    {
+        question: "Question 20/29: Which superhero can shrink to the size of an ant?",
+        options: ["Ant-Man", "Spider-Man", "Hulk", "Black Panther"],
+        correctAnswer: "Ant-Man",
+    },
+    {
+        question: "Question 21/29: In which movie does Thanos obtain his first Infinity Stone?",
+        options: ["Avengers: Infinity War", "Guardians of the Galaxy", "Thor: Ragnarok", "Doctor Strange"],
+        correctAnswer: "Guardians of the Galaxy",
+    },
+    {
+        question: "Question 22/29: Who is Pepper Potts' lover?",
+        options: ["Tony Stark", "Steve Rogers", "Bruce Banner", "Clint Barton"],
+        correctAnswer: "Tony Stark",
+    },
+    {
+        question: "Question 23/29: Which Infinity Stone is red?",
+        options: ["Reality Stone", "Mind Stone", "Space Stone", "Power Stone"],
+        correctAnswer: "Reality Stone",
+    },
+    {
+        question: "Question 24/29: Who is Gamora?",
+        options: ["Thanos' adoptive daughter", "Loki's sister", "A S.H.I.E.L.D. spy", "An Asgardian warrior"],
+        correctAnswer: "Thanos' adoptive daughter",
+    },
+    {
+        question: "Question 25/29: Who is the creator of famous Marvel comics like Spider-Man and Iron Man?",
+        options: ["Stan Lee", "Jack Kirby", "Steve Ditko", "Joe Simon"],
+        correctAnswer: "Stan Lee",
+    },
+    {
+        question: "Question 26/29: Which superhero is known for his sarcastic humor and red costume?",
+        options: ["Deadpool", "Spider-Man", "Iron Man", "Hawkeye"],
+        correctAnswer: "Deadpool",
+    },
+    {
+        question: "Question 27/29: Which superhero is nicknamed 'The Winter Soldier'?",
+        options: ["Bucky Barnes", "Steve Rogers", "Tony Stark", "Clint Barton"],
+        correctAnswer: "Bucky Barnes",
+    },
+    {
+        question: "Question 28/29: Which superhero has a suit made of vibranium?",
+        options: ["Black Panther", "Iron Man", "Hawkeye", "Thor"],
+        correctAnswer: "Black Panther",
+    },
+    {
+        question: "Question 29/29: Which heroine is known as Captain Marvel?",
+        options: ["Carol Danvers", "Natasha Romanoff", "Wanda Maximoff", "Maria Hill"],
+        correctAnswer: "Carol Danvers",
+    },
+];
+
+let currentQuestionIndex = 0;
+        let score = 0;
+        const userAnswers = [];
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map(
+                            (option, index) => `
+                        <div class="choice">
+                            <label>
+                                <input type="radio" name="choice" value="${option}" />
+                                ${option}
+                            </label>
+                        </div>
+                    `
+                        )
+                        .join("")}
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+
+            const answer = selectedChoice.value;
+            userAnswers.push({
+                question: quizData[currentQuestionIndex].question,
+                correctAnswer: quizData[currentQuestionIndex].correctAnswer,
+                userAnswer: answer,
+            });
+
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green"; // Couleur verte pour une bonne réponse
+                document.getElementById("result").style.textAlign = "center"; // Centrer le texte
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red"; // Couleur rouge pour une mauvaise réponse
+                document.getElementById("result").style.textAlign = "center"; // Centrer le texte
+            }
+
+
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score final est : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("result").textContent = ""; // Efface le résultat
+                document.getElementById("restart-button").style.display = "inline"; // Affiche le bouton pour recommencer
+                displayAnswers(); // Affiche les réponses
+                showPopup(); // Affiche le pop-up
+            }
+        }
+
+        function displayAnswers() {
+            const answersList = document.getElementById("answers-list");
+            answersList.innerHTML = "";
+
+            userAnswers.forEach((answer) => {
+                const answerDiv = document.createElement("div");
+                answerDiv.classList.add("answer");
+                answerDiv.innerHTML = `
+                    <strong>Question :</strong> ${answer.question} <br>
+                    <strong>Réponse donnée :</strong> ${answer.userAnswer} <br>
+                    <strong>Réponse correcte :</strong> ${answer.correctAnswer} <br>
+                    <hr>
+                `;
+                answersList.appendChild(answerDiv);
+            });
+
+            document.getElementById("answers-container").style.display = "block";
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers.length = 0; // Réinitialise le tableau des réponses
+            document.getElementById("restart-button").style.display = "none"; // Cache le bouton de recommencement
+            displayQuestion(); // Redémarre le quiz
+            document.getElementById("result").textContent = ""; // Réinitialise le résultat
+            document.getElementById("answers-container").style.display = "none"; // Cache les réponses
+            hidePopup(); // Cache le pop-up
+        }
+
+        // Afficher le pop-up avec le score
+        function showPopup() {
+            document.getElementById("popup-message").textContent = `Votre score final : ${score} sur ${quizData.length}`;
+            document.getElementById("popup").style.display = "block";
+        }
+
+        // Fermer le pop-up
+        document.getElementById("closeBtn").onclick = function() {
+            hidePopup();
+        };
+
+        function hidePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        window.onload = displayQuestion;
+    </script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"> 
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Flash !</b></h1>
+    <h2 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Flash !</b></h2>
+    <h3 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Flash !</b></h3>
+    <h4 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Flash</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://img.freepik.com/vecteurs-premium/fond-comique-dessin-anime-flash-tonnerre_530597-747.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://i.pinimg.com/236x/65/8e/1e/658e1e92c1cc3dbad26a632259ac4765.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(to right, #ff5733, #ffbd33);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff; 
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #000000;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+         /* Styles du pop-up */
+         .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>Merci d'avoir participé !</h2>
+            <p id="popup-message">Votre score final : 0</p>
+            <button onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = 
+        [
+    {
+        question: "1. Qui est l'alter ego de Barry Allen ?",
+        options: ["Green Lantern", "The Flash", "Green Arrow", "Aquaman"],
+        correctAnswer: "The Flash"
+    },
+    {
+        question: "2. Quel est le nom du super-vilain principal de Flash ?",
+        options: ["Reverse-Flash", "Zoom", "Grodd", "Lex Luthor"],
+        correctAnswer: "Reverse-Flash"
+    },
+    {
+        question: "3. Quel est le nom de l'épouse de Barry Allen ?",
+        options: ["Iris West", "Linda Park", "Felicity Smoak", "Laurel Lance"],
+        correctAnswer: "Iris West"
+    },
+    {
+        question: "4. Quel est le nom du mentor de Barry Allen ?",
+        options: ["Jay Garrick", "Oliver Queen", "Dick Grayson", "Hal Jordan"],
+        correctAnswer: "Jay Garrick"
+    },
+    {
+        question: "5. Quel super-héros est l'allié de Flash dans la Ligue des Justiciers ?",
+        options: ["Superman", "Wonder Woman", "Aquaman", "Batman"],
+        correctAnswer: "Superman"
+    },
+    {
+        question: "6. Qui est l'ennemi juré de Flash qui vient du futur ?",
+        options: ["Reverse-Flash", "Zoom", "Professor Zoom", "Mirror Master"],
+        correctAnswer: "Reverse-Flash"
+    },
+    {
+        question: "7. Quel est le super-vilain qui contrôle les gorilles ?",
+        options: ["Grodd", "Lex Luthor", "Deathstroke", "Captain Cold"],
+        correctAnswer: "Grodd"
+    },
+    {
+        question: "8. Comment Flash peut-il voyager dans le temps ?",
+        options: ["En courant à une vitesse infinie", "Avec un appareil", "Par magie", "En utilisant la force du speed force"],
+        correctAnswer: "En courant à une vitesse infinie"
+    },
+    {
+        question: "9. Quel est le nom du père de Barry Allen ?",
+        options: ["Henry Allen", "Joe West", "Mark Allen", "Paul West"],
+        correctAnswer: "Henry Allen"
+    },
+    {
+        question: "10. Qui est le frère de la vitesse de la lumière ?",
+        options: ["Zoom", "Reverse-Flash", "Cobalt Blue", "Impulse"],
+        correctAnswer: "Zoom"
+    },
+    {
+        question: "11. Quel est le pouvoir de Flash ?",
+        options: ["Super force", "Télékinésie", "Téléportation", "Vitesse surhumaine"],
+        correctAnswer: "Vitesse surhumaine"
+    },
+    {
+        question: "12. Qu'est-ce que le Speed Force ?",
+        options: ["Une source d'énergie", "Un élément magique", "Un artefact ancien", "Un portail temporel"],
+        correctAnswer: "Une source d'énergie"
+    },
+    {
+        question: "13. Qui a volé la vitesse de Flash ?",
+        options: ["Grodd", "Zoom", "Captain Cold", "Reverse-Flash"],
+        correctAnswer: "Zoom"
+    },
+    {
+        question: "14. Qui est le personnage de Kid Flash ?",
+        options: ["Wally West", "Bart Allen", "Jay Garrick", "Barry Allen"],
+        correctAnswer: "Wally West"
+    },
+    {
+        question: "15. Qui est l'ennemi qui vole les pouvoirs des autres ?",
+        options: ["Cicada", "Zoom", "Mirror Master", "Grodd"],
+        correctAnswer: "Cicada"
+    },
+    {
+        question: "16. Quel est le vrai nom de Reverse-Flash ?",
+        options: ["Eobard Thawne", "Hunter Zolomon", "Garrick", "Wally West"],
+        correctAnswer: "Eobard Thawne"
+    },
+    {
+        question: "17. Qui est le parent de Wally West ?",
+        options: ["Rosa West", "Iris West", "John West", "Barry Allen"],
+        correctAnswer: "Iris West"
+    },
+    {
+        question: "18. Comment Flash se retrouve-t-il souvent dans des voyages temporels ?",
+        options: ["À cause du Speed Force", "Par la magie de la Speed Force", "Avec un accélérateur de particules", "En entrant dans des vortex"],
+        correctAnswer: "À cause du Speed Force"
+    },
+    {
+        question: "19. Qui est le fondateur de la Justice League ?",
+        options: ["Superman", "Batman", "Wonder Woman", "Flash"],
+        correctAnswer: "Superman"
+    },
+    {
+        question: "20. Qui est l'antagoniste principal dans la saison 5 de Flash ?",
+        options: ["Gorilla Grodd", "Reverse-Flash", "Zoom", "Cicada"],
+        correctAnswer: "Cicada"
+    },
+    {
+        question: "21. Qui est le premier Flash ?",
+        options: ["Jay Garrick", "Barry Allen", "Wally West", "Hunter Zolomon"],
+        correctAnswer: "Jay Garrick"
+    },
+    {
+        question: "22. Quelle est la couleur de l'éclair de Flash ?",
+        options: ["Rouge", "Jaune", "Bleu", "Vert"],
+        correctAnswer: "Jaune"
+    },
+    {
+        question: "23. Qui est le super-héros qui prend le nom de Kid Flash dans l'univers de Flash ?",
+        options: ["Wally West", "Barry Allen", "Bart Allen", "Max Mercury"],
+        correctAnswer: "Wally West"
+    },
+    {
+        question: "24. Qui a tué Nora Allen ?",
+        options: ["Eobard Thawne", "Zoom", "Reverse-Flash", "Grodd"],
+        correctAnswer: "Eobard Thawne"
+    },
+    {
+        question: "25. Quelle est la mission principale de Flash ?",
+        options: ["Lutter contre les criminels", "Protéger Central City", "Trouver son père", "Voyager dans le temps"],
+        correctAnswer: "Protéger Central City"
+    },
+    {
+        question: "26. Où se trouve la base secrète de la Team Flash ?",
+        options: ["La police", "Star Labs", "Gotham City", "La Batcave"],
+        correctAnswer: "Star Labs"
+    },
+    {
+        question: "27. Comment Barry Allen obtient-il ses pouvoirs ?",
+        options: ["Accident de laboratoire", "Coup de foudre", "Coup magique", "Radiations"],
+        correctAnswer: "Accident de laboratoire"
+    },
+    {
+        question: "28. Qui a créé la Team Flash ?",
+        options: ["Barry Allen", "Cisco Ramon", "Iris West", "Wally West"],
+        correctAnswer: "Cisco Ramon"
+    },
+    {
+        question: "29. Qui est l'ami le plus proche de Barry Allen ?",
+        options: ["Cisco Ramon", "Iris West", "Joe West", "Jay Garrick"],
+        correctAnswer: "Joe West"
+    }
+]
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const userAnswers = [];
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+        }
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map((option) => `
+                            <div class="choice">
+                                <label>
+                                    <input type="radio" name="choice" value="${option}" />
+                                    ${option}
+                                </label>
+                            </div>
+                        `).join('')}
+                </div>
+            `;
+            resetTimer();
+            startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

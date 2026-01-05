@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://i.pinimg.com/474x/55/d5/44/55d5449ce37bc9ee797339708e0ae7aa.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Descendants</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Descandants !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Descendants !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Descendants !</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://www.wallpaperuse.com/wallp/42-421718_m.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background-image: url('');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ff0000, #2b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #ffffff;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+         /* Styles du pop-up */
+         .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+    <title>Quiz Descendants</title>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+    <script>
+        const quizData = [
+    {
+        question: "1. Quel est le nom du royaume où se déroule principalement l'histoire de Descendants ?",
+        options: ["Auradon", "L'Île des Perdus", "Le Royaume Enchanté", "Le Pays Imaginaire"],
+        correctAnswer: "Auradon",
+    },
+    {
+        question: "2. Qui est la fille de Maléfique dans Descendants ?",
+        options: ["Carlos", "Jay", "Evie", "Mal"],
+        correctAnswer: "Mal",
+    },
+    {
+        question: "3. Quel est le nom du fils de la Reine des Neiges dans Descendants ?",
+        options: ["Chad Charming", "Ben", "Doug", "Harry Hook"],
+        correctAnswer: "Chad Charming",
+    },
+    {
+        question: "4. Qui est la mère de Carlos dans Descendants ?",
+        options: ["Jafar", "Cruella d'Enfer", "Capitaine Crochet", "Maléfique"],
+        correctAnswer: "Cruella d'Enfer",
+    },
+    {
+        question: "5. Quel est le nom du fils du Capitaine Crochet dans Descendants ?",
+        options: ["Harry Hook", "Gil", "Uma", "Jay"],
+        correctAnswer: "Harry Hook",
+    },
+    {
+        question: "6. Qui est la fille de la Méchante Reine dans Descendants ?",
+        options: ["Evie", "Mal", "Uma", "Jane"],
+        correctAnswer: "Evie",
+    },
+    {
+        question: "7. Quel est le nom du fils de Belle et du Prince Adam (La Bête) dans Descendants ?",
+        options: ["Ben", "Chad", "Doug", "Carlos"],
+        correctAnswer: "Ben",
+    },
+    {
+        question: "8. Qui est la fille d'Ursula dans Descendants ?",
+        options: ["Uma", "Evie", "Mal", "Jane"],
+        correctAnswer: "Uma",
+    },
+    {
+        question: "9. Quel est le nom du chien de Carlos dans Descendants ?",
+        options: ["Dude", "Max", "Pluto", "Pongo"],
+        correctAnswer: "Dude",
+    },
+    {
+        question: "10. Qui est le fils de Jafar dans Descendants ?",
+        options: ["Jay", "Carlos", "Harry Hook", "Gil"],
+        correctAnswer: "Jay",
+    },
+    {
+        question: "11. Quel est le nom du royaume où vivent les enfants des méchants dans Descendants ?",
+        options: ["L'Île de l'oublie", "Auradon", "Le Royaume Enchanté", "Le Pays Imaginaire"],
+        correctAnswer: "L'Île de l'oublie",
+    },
+    {
+        question: "12. Qui est la fille de Cendrillon dans Descendants ?",
+        options: ["Audrey", "Jane", "Evie", "Mal"],
+        correctAnswer: "Audrey",
+    },
+    {
+        question: "13. Quel est le nom du fils de M. et Mme Darling dans Descendants ?",
+        options: ["Doug", "Chad", "Ben", "Carlos"],
+        correctAnswer: "Doug",
+    },
+    {
+        question: "14. Qui est la fille de la Fée Clochette dans Descendants ?",
+        options: ["Jane", "Audrey", "Evie", "Mal"],
+        correctAnswer: "Jane",
+    },
+    {
+        question: "15. Quel est le nom du fils de la Reine de Cœur dans Descendants ?",
+        options: ["Chad Charming", "Ben", "Doug", "Carlos"],
+        correctAnswer: "Chad Charming",
+    },
+    {
+        question: "16. Qui est la fille de la Méchante Sorcière de l'Ouest dans Descendants ?",
+        options: ["Java Tremaine", "Evie", "Mal", "Uma"],
+        correctAnswer: "Java Tremaine",
+    },
+    {
+        question: "17. Quel est le nom du fils de Geppetto dans Descendants ?",
+        options: ["Ben", "Chad", "Doug", "Carlos"],
+        correctAnswer: "Doug",
+    },
+    {
+        question: "18. Qui est la fille de la Reine des Neiges dans Descendants ?",
+        options: ["Audrey", "Jane", "Evie", "Mal"],
+        correctAnswer: "Evie",
+    },
+    {
+        question: "19. Quel est le nom du fils de la Reine Grimhilde dans Descendants ?",
+        options: ["Chad Charming", "Ben", "Doug", "Carlos"],
+        correctAnswer: "Chad Charming",
+    },
+    {
+        question: "20. Qui est la fille de la Reine de Cœur dans Descendants ?",
+        options: ["Red", "Jane", "Evie", "Mal"],
+        correctAnswer: "Red",
+    },
+    {
+        question: "21. Quel est le nom du bateau d'Uma dans Descendants ?",
+        options: ["Le Black Pearl", "Le Vaisseau Fantôme", "Le Revanchard", "Le Jolly Roger"],
+        correctAnswer: "Le Revanchard",
+    },
+    {
+        question: "22. Quel est le nom de la chanson emblématique de Descendants 2 ?",
+        options: ["Ways to Be Wicked", "Chillin' Like a Villain", "It's Goin' Down", "Rotten to the Core"],
+        correctAnswer: "Ways to Be Wicked",
+    },
+    {
+        question: "23. Quel est le nom du royaume où Ben est couronné roi dans Descendants 2 ?",
+        options: ["Auradon", "L'Île des Perdus", "Le Royaume Enchanté", "Le Pays Imaginaire"],
+        correctAnswer: "Auradon",
+    },
+    {
+        question: "24. Qui est le chef des pirates dans Descendants 2 ?",
+        options: ["Harry Hook", "Uma", "Gil", "Capitaine Crochet"],
+        correctAnswer: "Uma",
+    },
+    {
+        question: "25. Quel est le nom de la potion que Mal utilise pour hypnotiser Ben dans Descendants ?",
+        options: ["Potion d'Amour", "Potion de Sommeil", "Potion de Vérité", "Potion de l'Oubli"],
+        correctAnswer: "Potion d'Amour",
+    },
+    {
+        question: "26. Quel est le nom du bal organisé à Auradon dans Descendants ?",
+        options: ["Le Bal des Étoiles", "Le Bal Royal", "Le Bal Enchanté", "Le Bal des Méchants"],
+        correctAnswer: "Le Bal Royal",
+    },
+    {
+        question: "27. Qui est le meilleur ami de Ben dans Descendants ?",
+        options: ["Chad Charming", "Doug", "Jay", "Carlos"],
+        correctAnswer: "Doug",
+    },
+    {
+        question: "28. Quel est le nom de la chanson d'ouverture de Descendants ?",
+        options: ["Rotten to the Core", "Ways to Be Wicked", "Chillin' Like a Villain", "If Only"],
+        correctAnswer: "Rotten to the Core",
+    },
+    {
+        question: "29. Quel est le nom de la mère de Mal dans Descendants ?",
+        options: ["Maléfique", "Ursula", "Cruella d'Enfer", "La Méchante Reine"],
+        correctAnswer: "Maléfique",
+    }
+
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

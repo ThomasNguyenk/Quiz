@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://i.pinimg.com/originals/69/3e/b3/693eb3fb967aa43934c5409bbb8bf988.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Supergirl</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Super Girl !</b></h1>
+    <h2 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Super Girl!</b></h2>
+    <h3 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Super Girl !</b></h3>
+    <h4 style="color: rgb(255, 255, 255); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 3em;
+            background: linear-gradient(to right, #ff0000, #1a009a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://p4.wallpaperbetter.com/wallpaper/253/982/362/women-super-girl-blonde-dc-comics-wallpaper-preview.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .container {
+            width: 70%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://img.freepik.com/free-vector/red-background-comic-style_23-2149034894.jpg'); /* Chemin vers votre image */
+            background-size: cover; /* Ajuste l'image pour couvrir tout le conteneur */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+            background-position: center; /* Centre l'image dans le conteneur */
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .choices {
+            margin-bottom: 20px;
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-weight: normal;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center; /* Centrer le texte horizontalement */
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; /* Centrer verticalement et horizontalement */
+            align-items: center; /* Centrer verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            min-height: 50px; /* Hauteur minimale pour mieux voir le centrage */
+        }
+
+        .answers-list {
+            margin-top: 20px;
+        }
+
+        .answer {
+            margin-bottom: 10px;
+        }
+
+        .answer span {
+            font-weight: bold;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+
+        .close-btn {
+            font-size: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">Temps restant : 30 secondes</div>
+        <div id="quiz-container">
+            <!-- Questions and Answers will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+    </div>
+            <h3>Vos réponses :</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>Merci d'avoir participé !</h2>
+            <p id="popup-message">Votre score final : 0</p>
+            <button onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+    {
+        question: "1. Quel est le vrai nom de Supergirl ?",
+        options: ["Kara Zor-El", "Lois Lane", "Linda Danvers", "Barbara Gordon"],
+        correctAnswer: "Kara Zor-El"
+    },
+    {
+        question: "2. Quel est le nom de l'actrice qui joue le rôle de Supergirl ?",
+        options: ["Melissa Benoist", "Laura Vandervoort", "Eliza Dushku", "Gina Rodriguez"],
+        correctAnswer: "Melissa Benoist"
+    },
+    {
+        question: "3. Qui est le principal antagoniste de la saison 1 ?",
+        options: ["Non-El", "Lex Luthor", "Red Kryptonite", "Kara's Mother"],
+        correctAnswer: "Non-El"
+    },
+    {
+        question: "4. Quel est le nom de l'équipe de Supergirl ?",
+        options: ["Team Flash", "Team Supergirl", "The Legends", "The Justice League"],
+        correctAnswer: "Team Supergirl"
+    },
+    {
+        question: "5. Quelles sont les capacités de Supergirl ?",
+        options: ["Vol", "Super-force", "Vision thermique", "Toutes les réponses ci-dessus"],
+        correctAnswer: "Toutes les réponses ci-dessus"
+    },
+    {
+        question: "6. Qui est le frère de Kara ?",
+        options: ["J'onn J'onzz", "Alex Danvers", "Clark Kent", "Jeremiah Danvers"],
+        correctAnswer: "Clark Kent"
+    },
+    {
+        question: "7. Qui joue le rôle de James Olsen ?",
+        options: ["Mehcad Brooks", "David Harewood", "Jeremy Jordan", "Chris Wood"],
+        correctAnswer: "Mehcad Brooks"
+    },
+    {
+        question: "8. Quel est le nom du mentor de Kara ?",
+        options: ["J'onn J'onzz", "Superman", "Martian Manhunter", "Batman"],
+        correctAnswer: "J'onn J'onzz"
+    },
+    {
+        question: "9. Quel est le nom de l'organisation secrète dirigée par Alex Danvers ?",
+        options: ["S.H.I.E.L.D.", "D.E.O.", "A.R.G.U.S.", "H.Y.D.R.A."],
+        correctAnswer: "D.E.O."
+    },
+    {
+        question: "10. Qui est le petit ami de Kara ?",
+        options: ["Mon-El", "James Olsen", "Lena Luthor", "Lex Luthor"],
+        correctAnswer: "Mon-El"
+    },
+    {
+        question: "11. Qui est l'ennemi juré de Supergirl ?",
+        options: ["Lena Luthor", "Lex Luthor", "Non-El", "Red Tornado"],
+        correctAnswer: "Lex Luthor"
+    },
+    {
+        question: "12. Dans quelle ville Supergirl vit-elle ?",
+        options: ["Gotham City", "National City", "Metropolis", "Star City"],
+        correctAnswer: "National City"
+    },
+    {
+        question: "13. Qui est l'allié extraterrestre de Supergirl ?",
+        options: ["The Flash", "Green Lantern", "Martian Manhunter", "The Atom"],
+        correctAnswer: "Martian Manhunter"
+    },
+    {
+        question: "14. Quelle est la relation entre Kara Zor-El et Alex Danvers ?",
+        options: ["Sœurs adoptives", "Cousines", "Amies", "Mère et fille"],
+        correctAnswer: "Sœurs adoptives"
+    },
+    {
+        question: "15. Qui est le personnage joué par Chris Wood ?",
+        options: ["Winn Schott", "Mon-El", "James Olsen", "Lena Luthor"],
+        correctAnswer: "Mon-El"
+    },
+    {
+        question: "16. Quel est le nom du père de Kara ?",
+        options: ["Zor-El", "Jor-El", "Kal-El", "Jeremiah Danvers"],
+        correctAnswer: "Zor-El"
+    },
+    {
+        question: "17. Quel super-héros aide Supergirl dans la saison 2 ?",
+        options: ["Green Lantern", "The Flash", "Superman", "Aquaman"],
+        correctAnswer: "Superman"
+    },
+    {
+        question: "18. Comment s'appelle la meilleure amie de Kara ?",
+        options: ["Lena Luthor", "Alex Danvers", "Lucy Lane", "Maggie Sawyer"],
+        correctAnswer: "Alex Danvers"
+    },
+    {
+        question: "19. Quel est le nom de l'intelligence artificielle créée par Winn Schott ?",
+        options: ["Brainiac", "G.A.R.A.", "Red Tornado", "Vril Dox"],
+        correctAnswer: "G.A.R.A."
+    },
+    {
+        question: "20. Qui est l'héroïne interprétée par Katie McGrath ?",
+        options: ["Maggie Sawyer", "Lena Luthor", "Cat Grant", "Lois Lane"],
+        correctAnswer: "Lena Luthor"
+    },
+    {
+        question: "21. Quel est le surnom de l'organisation secrète de Kara ?",
+        options: ["D.E.O.", "S.H.I.E.L.D.", "A.R.G.U.S.", "J.L.A."],
+        correctAnswer: "D.E.O."
+    },
+    {
+        question: "22. Quel acteur incarne le rôle de J'onn J'onzz ?",
+        options: ["David Harewood", "Mehcad Brooks", "Jeremy Jordan", "Chris Wood"],
+        correctAnswer: "David Harewood"
+    },
+    {
+        question: "23. Quel est le pouvoir spécial de Mon-El ?",
+        options: ["Super-force", "Vol", "Immunité à la kryptonite", "Absorption d'énergie"],
+        correctAnswer: "Immunité à la kryptonite"
+    },
+    {
+        question: "24. Qui est le père biologique de Kara ?",
+        options: ["Zor-El", "Jor-El", "Krypton", "Hank Henshaw"],
+        correctAnswer: "Zor-El"
+    },
+    {
+        question: "25. Quel est le nom de la mère de Kara ?",
+        options: ["Allura In-Ze", "Lena Luthor", "Kara Zor-El", "Lucille Kent"],
+        correctAnswer: "Allura In-Ze"
+    },
+    {
+        question: "26. Qui est l'ennemi de Supergirl en saison 4 ?",
+        options: ["Reign", "Lex Luthor", "Red Tornado", "Non-El"],
+        correctAnswer: "Reign"
+    },
+    {
+        question: "27. Quel personnage se transforme en la créature Reign ?",
+        options: ["Lena Luthor", "Maggie Sawyer", "Sam Arias", "Winn Schott"],
+        correctAnswer: "Sam Arias"
+    },
+    {
+        question: "28. Quel super-héros est le mari de Lena Luthor ?",
+        options: ["Mon-El", "Superman", "Lex Luthor", "Personne"],
+        correctAnswer: "Personne"
+    },
+    {
+        question: "29. Qui est l'alliée de Supergirl ?",
+        options: ["Alex Danvers", "Lena Luthor", "Lucy Lane", "Hank Henshaw"],
+        correctAnswer: "Alex Danvers"
+    },
+    {
+        question: "30. Dans quelle ville Kara Zor-El a-t-elle atterri après la destruction de Krypton ?",
+        options: ["National City", "Metropolis", "Gotham City", "Star City"],
+        correctAnswer: "National City"
+    }
+];
+let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 30; // Temps par question (en secondes)
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const timerElement = document.getElementById("timer");
+                timerElement.textContent = `Temps restant : ${timeLeft} secondes`;
+
+                // Changer la couleur du texte en fonction du temps restant
+                if (timeLeft <= 10) {
+                    timerElement.style.color = "red"; // Rouge si le temps est <= 10 secondes
+                } else {
+                    timerElement.style.color = "white"; // Blanc par défaut
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("result").textContent = "Temps écoulé !";
+                    document.getElementById("result").style.color = "red";
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            timeLeft = 30; // Réinitialiser le temps pour la nouvelle question
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            document.getElementById("timer").style.color = "white"; // Réinitialiser la couleur
+        }
+
+        function displayQuestion() {
+        const quizContainer = document.getElementById("quiz-container");
+        const questionData = quizData[currentQuestionIndex];
+        quizContainer.innerHTML = `
+        <div class="question">${questionData.question}</div>
+        <div class="choices">
+            ${questionData.options
+                .map((option) => `
+                    <div class="choice">
+                        <label>
+                            <input type="checkbox" name="choice" value="${option}" />
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+        </div>
+        `;
+        resetTimer();
+        startTimer();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                stopTimer();
+                document.getElementById("quiz-container").innerHTML = `
+                    <div>Quiz terminé !</div>
+                    <div>Votre score : ${score} sur ${quizData.length}</div>
+                `;
+                document.getElementById("restart-button").style.display = "inline";
+            }
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+            const answer = selectedChoice.value;
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById("result").textContent = "Bonne réponse !";
+                document.getElementById("result").style.color = "Green";
+            } else {
+                document.getElementById("result").textContent = "Mauvaise réponse...";
+                document.getElementById("result").style.color = "Red";
+            }
+            stopTimer();
+            nextQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 30;
+            document.getElementById("timer").textContent = `Temps restant : ${timeLeft} secondes`;
+            displayQuestion();
+            document.getElementById("result").textContent = "";
+            document.getElementById("restart-button").style.display = "none";
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

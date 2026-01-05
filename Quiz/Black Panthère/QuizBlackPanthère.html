@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl6-GGKNWVs0_tgE--P-9YOi-g-JzakTwptQ&s">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Quiz Black Panther</title>
+    <style>
+        h1, h2, h3, h4 {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 3em;
+        }
+    </style>
+    <h1 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Bienvenue sur le Quiz Black Panther !</b></h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Testez vos connaissances sur l'univers de Black Panther !</b></h2>
+    <h3 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Vous êtes sur un quiz sur le Thème Black Panther !</b></h3>
+    <h4 style="color: rgb(0, 0, 0); text-align: center; font-weight: bold;"><b>Il y a 29 Questions dans ce quiz !</b></h4>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://letourdecran.wordpress.com/wp-content/uploads/2018/02/blackpanther_poster_lg-720x1066.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgb(255, 255, 255);
+            background-image: url('https://mrwallpaper.com/images/hd/minimalist-black-panther-4k-ultra-hd-dark-zfgdij900g303na6.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            box-shadow: 0 0 10px rgb(255, 255, 255);
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(to right, #ffffff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .choices {
+            margin-bottom: 20px;
+            color: #ffffff; 
+        }
+
+        .choice {
+            margin: 5px 0;
+            font-size: 1.2em;
+            color:rgb(255, 255, 255);
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0);
+            z-index: 1; 
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 300px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #000000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <!-- Questions will be loaded here -->
+        </div>
+        <div class="result" id="result"></div>
+        <button onclick="submitAnswer()">Soumettre la réponse</button>
+        <button id="restart-button" style="display: none;" onclick="restartQuiz()">Recommencer le quiz</button>
+        <div id="answers-container" style="display: none;">
+            <h3>Vos réponses :</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>Merci d'avoir participé !</h2>
+            <p id="popup-message">Votre score final : 0</p>
+            <button onclick="restartQuiz()">Recommencer</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { question: "Question 1/29 : Quel est le nom réel de Black Panther ?", options: ["T'Challa", "M'Baku", "Shuri", "Nakia"], correctAnswer: "T'Challa" },
+            { question: "Question 2/29 : Quel est le métal rare de Wakanda ?", options: ["Vibranium", "Adamantium", "Plutonium", "Uranium"], correctAnswer: "Vibranium" },
+            { question: "Question 3/29 : Qui est le frère de T'Challa ?", options: ["Killmonger", "M'Baku", "Okoye", "Nakia"], correctAnswer: "Killmonger" },
+            { question: "Question 4/29 : Qui incarne Black Panther dans le film ?", options: ["Chadwick Boseman", "Michael B. Jordan", "Lupita Nyong'o", "Danai Gurira"], correctAnswer: "Chadwick Boseman" },
+            { question: "Question 5/29 : Quel est le rôle de Shuri dans Wakanda ?", options: ["Princesse", "Reine", "Technicienne", "Guerrière"], correctAnswer: "Technicienne" },
+            { question: "Question 6/29 : Qui est le leader des Jabari ?", options: ["M'Baku", "T'Chaka", "Killmonger", "Okoye"], correctAnswer: "M'Baku" },
+            { question: "Question 7/29 : Quel est le nom du père de T'Challa ?", options: ["T'Chaka", "M'Baku", "Zuri", "Ramonda"], correctAnswer: "T'Chaka" },
+            { question: "Question 8/29 : Qui a tué T'Chaka ?", options: ["Zemo", "Killmonger", "Ulysses Klaue", "T'Challa"], correctAnswer: "Killmonger" },
+            { question: "Question 9/29 : Comment T'Challa devient-il Black Panther ?", options: ["Après la mort de son père", "En combattant M'Baku", "En étant couronné roi", "En devenant le champion de Wakanda"], correctAnswer: "Après la mort de son père" },
+            { question: "Question 10/29 : Quel est l'objectif principal de Killmonger ?", options: ["Prendre le trône de Wakanda", "Détruire Wakanda", "Venger son père", "Vaincre Black Panther"], correctAnswer: "Prendre le trône de Wakanda" },
+            { question: "Question 11/29 : Quelle est la principale caractéristique du costume de Black Panther ?", options: ["Vibranium", "Adamantium", "Acier", "Plutonium"], correctAnswer: "Vibranium" },
+            { question: "Question 12/29 : Où se situe Wakanda ?", options: ["Afrique de l'Est", "Afrique du Sud", "Afrique de l'Ouest", "Afrique centrale"], correctAnswer: "Afrique de l'Est" },
+            { question: "Question 13/29 : Quel personnage est l'expert en espionnage et en infiltration de Wakanda ?", options: ["Nakia", "Okoye", "Shuri", "Ramonda"], correctAnswer: "Nakia" },
+            { question: "Question 14/29 : Qui est l'ami de longue date de T'Challa et le général des Dora Milaje ?", options: ["Okoye", "Shuri", "Ramonda", "Nakia"], correctAnswer: "Okoye" },
+            { question: "Question 15/29 : Quel est le nom de l'ennemi qui vole le vibranium de Wakanda ?", options: ["Ulysses Klaue", "Zemo", "M'Baku", "Killmonger"], correctAnswer: "Ulysses Klaue" },
+            { question: "Question 16/29 : Quelle est la principale mission de Nakia ?", options: ["Aider T'Challa", "Protéger Wakanda", "Voyager à travers le monde", "Faire tomber le régime de T'Challa"], correctAnswer: "Voyager à travers le monde" },
+            { question: "Question 17/29 : Quel est le nom du métal utilisé dans les armes de Wakanda ?", options: ["Vibranium", "Plutonium", "Uranium", "Adamantium"], correctAnswer: "Vibranium" },
+            { question: "Question 18/29 : Qui est la mère de T'Challa ?", options: ["Ramonda", "Shuri", "Okoye", "Nakia"], correctAnswer: "Ramonda" },
+            { question: "Question 19/29 : Qui est l'allié d'Okoye dans le combat contre Killmonger ?", options: ["Shuri", "T'Challa", "M'Baku", "Nakia"], correctAnswer: "M'Baku" },
+            { question: "Question 20/29 : Quel est le nom de l'héritage royal de T'Challa ?", options: ["Panthéon", "Vibranium", "Wakanda", "Kukulkan"], correctAnswer: "Wakanda" },
+            { question: "Question 21/29 : Que représente Black Panther ?", options: ["La justice", "La royauté", "La force et l'honneur", "Les traditions de Wakanda"], correctAnswer: "La royauté" },
+            { question: "Question 22/29 : Quelle est la relation entre T'Challa et Nakia ?", options: ["Amoureux", "Frère et soeur", "Camarades", "Rivals"], correctAnswer: "Amoureux" },
+            { question: "Question 23/29 : Qui est le frère de Killmonger ?", options: ["T'Challa", "M'Baku", "Nakia", "Okoye"], correctAnswer: "T'Challa" },
+            { question: "Question 24/29 : Quel est l'élément essentiel à la survie de Wakanda ?", options: ["Le Vibranium", "Le pétrole", "L'eau", "Les ressources humaines"], correctAnswer: "Le Vibranium" },
+            { question: "Question 25/29 : Quel est le nom du trône de Wakanda ?", options: ["Le Trône du Panthéon", "Le Trône de T'Challa", "Le Trône Royal", "Le Trône de l'Étoile Noire"], correctAnswer: "Le Trône Royal" },
+            { question: "Question 26/29 : Qui a aidé T'Challa à regagner le trône ?", options: ["Okoye", "Nakia", "M'Baku", "Shuri"], correctAnswer: "M'Baku" },
+            { question: "Question 27/29 : Que représente le manteau de Black Panther ?", options: ["L'autorité", "La royauté", "Le pouvoir", "L'honneur"], correctAnswer: "La royauté" },
+            { question: "Question 28/29 : Quel rôle T'Challa joue-t-il au sein de la communauté des super-héros ?", options: ["Leader de la panthère", "Roi et super-héros", "Chef des Avengers", "Agent spécial"], correctAnswer: "Roi et super-héros" },
+            { question: "Question 29/29 : Quel est le but de la quête de T'Challa pour Black Panther ?", options: ["Protéger Wakanda", "Venger son père", "Détruire l'ennemi", "Aider les autres"], correctAnswer: "Protéger Wakanda" }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const userAnswers = [];
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById("quiz-container");
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="question">${questionData.question}</div>
+                <div class="choices">
+                    ${questionData.options
+                        .map((option, index) => `
+                            <div class="choice">
+                                <label>
+                                    <input type="radio" name="choice" value="${option}" />
+                                    ${option}
+                                </label>
+                            </div>
+                        `).join('')}
+
+                </div>
+            `;
+        }
+
+        function submitAnswer() {
+            const selectedChoice = document.querySelector('input[name="choice"]:checked');
+            if (!selectedChoice) {
+                alert("Veuillez sélectionner une réponse !");
+                return;
+            }
+
+            const answer = selectedChoice.value;
+            userAnswers.push({
+                question: quizData[currentQuestionIndex].question,
+                correctAnswer: quizData[currentQuestionIndex].correctAnswer,
+                userAnswer: answer,
+                isCorrect: answer === quizData[currentQuestionIndex].correctAnswer
+            });
+
+            if (answer === quizData[currentQuestionIndex].correctAnswer) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion();
+            } else {
+                displayResults();
+            }
+        }
+
+        function displayResults() {
+            const resultContainer = document.getElementById("result");
+            resultContainer.innerHTML = `Votre score final est de ${score} sur ${quizData.length}.`;
+
+            document.getElementById("popup-message").innerText = `Votre score final : ${score}`;
+            document.getElementById("popup").style.display = 'block';
+            document.getElementById("answers-container").style.display = 'block';
+            const answersList = document.getElementById("answers-list");
+            answersList.innerHTML = userAnswers.map((answer, index) => `
+                <p>
+                    <b>Question ${index + 1} :</b> ${answer.question} <br>
+                    <b>Réponse correcte :</b> ${answer.correctAnswer} <br>
+                    <b>Votre réponse :</b> ${answer.userAnswer} <br>
+                    <b>${answer.isCorrect ? "Correct" : "Incorrect"}</b>
+                </p>
+            `).join('');
+            document.getElementById("restart-button").style.display = 'block';
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers.length = 0;
+            displayQuestion();
+            document.getElementById("result").innerHTML = '';
+            document.getElementById("popup").style.display = 'none';
+            document.getElementById("answers-container").style.display = 'none';
+            document.getElementById("restart-button").style.display = 'none';
+        }
+
+        document.getElementById("closeBtn").onclick = function() {
+            document.getElementById("popup").style.display = 'none';
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>
